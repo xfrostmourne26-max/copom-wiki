@@ -28,6 +28,11 @@ header{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding:10px 22px
 .search form:focus-within{outline:2px solid var(--accent)}
 .search input{flex:1;border:0;background:transparent;color:var(--ink);padding:9px 12px;font-size:14px;outline:0;min-width:0}
 .search button{border:0;background:var(--accent);color:#fff;padding:0 16px;font-weight:600}
+.search-dates{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;font-size:11.5px;color:var(--muted)}
+.search-dates label{display:inline-flex;align-items:center;gap:4px}
+.search-dates input[type=date]{border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:4px;padding:3px 6px;font-size:11.5px}
+.search-dates .btn-limpar-data{border:1px solid var(--line);background:var(--box);color:var(--ink);border-radius:4px;padding:3px 8px;font-size:11px}
+.search-dates .btn-limpar-data:hover{background:var(--soft)}
 
 #res{position:absolute;top:calc(100% + 4px);left:0;right:0;background:#ffffff;color:#1e293b;border:1px solid #cbd5e1;border-radius:6px;box-shadow:0 12px 28px rgba(15,23,42,.18);max-height:390px;overflow:auto;padding:6px;z-index:60}
 :root[data-theme=dark] #res{background:#171c22;color:#e3e8ee;border-color:#2f3945;box-shadow:0 12px 28px rgba(0,0,0,.45)}
@@ -249,7 +254,7 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
 .modal{position:fixed;inset:0;background:rgba(0,0,0,.65);display:flex;align-items:center;justify-content:center;z-index:100;padding:16px}
 .modal>div{background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:20px;width:100%;max-width:480px;display:grid;gap:12px}
 .modal h3{margin:0}
-.modal input[type=email],.modal input[type=password],.modal input[type=search],.modal input[type=text],.modal select{width:100%;padding:9px;border:1px solid var(--line);border-radius:4px;background:var(--box);color:var(--ink)}
+.modal input[type=email],.modal input[type=password],.modal input[type=search],.modal input[type=text],.modal input[type=date],.modal select{width:100%;padding:9px;border:1px solid var(--line);border-radius:4px;background:var(--box);color:var(--ink)}
 .field{display:grid;gap:4px;font-size:12px;color:var(--muted)}
 .lst{max-height:260px;overflow:auto;border:1px solid var(--line);border-radius:4px;padding:6px}
 .lst label{display:flex;gap:8px;padding:5px;font-size:13px;cursor:pointer;border-radius:3px}.lst label:hover{background:var(--soft)}
@@ -288,6 +293,17 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
 .res-item,:root[data-theme=dark] .res-item{background:#fff!important;color:#1e293b!important;border-bottom:1px solid #e2e8f0!important}
 .res-item:hover,.res-item:focus-visible,:root[data-theme=dark] .res-item:hover,:root[data-theme=dark] .res-item:focus-visible{background:#eaf3ff!important;outline:1px solid #a2c4f0!important}
 .res-badge,:root[data-theme=dark] .res-badge{background:#f8f9fa!important;color:#475569!important;border-color:#cbd5e1!important}
+
+.sign-analyst-box{display:grid;gap:6px;width:100%;padding:8px 10px;border:1px dashed #64748b;border-radius:6px;background:#f8fafc;color:#0f172a}
+.sign-analyst-box.signed{border-style:solid;border-color:#10b981;background:#ecfdf5;color:#065f46}
+.sign-stamp{font-family:Georgia,serif;font-style:italic;font-size:15px;font-weight:700;padding:4px 8px;border-bottom:1.5px solid currentColor;text-align:center}
+.alinhamentos-gerais-box{margin:16px;border:1px solid var(--f-border);border-radius:6px;background:#f8fafc;color:#0f172a;padding:12px 14px;display:grid;gap:8px}
+.alinhamentos-gerais-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.mensal-auto-card{border:1px solid var(--line);background:var(--paper);border-radius:6px;padding:12px 14px;display:grid;gap:8px}
+.mensal-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px}
+.mensal-kpi{border:1px solid var(--line);background:var(--box);border-radius:5px;padding:8px 10px}
+.mensal-kpi b{display:block;font-size:16px;color:var(--accent)}
+.mensal-kpi small{color:var(--muted);font-size:11px}
 </style>
 </head>
 <body>
@@ -301,6 +317,11 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
       <input id="busca" type="search" placeholder="Buscar por código, natureza, formulário, palavra-chave ou trecho..." autocomplete="off" aria-controls="res">
       <button type="submit">Buscar</button>
     </form>
+    <div class="search-dates" aria-label="Filtrar busca por data de alinhamento ou criação">
+      <label for="busca-data-de">De: <input type="date" id="busca-data-de"></label>
+      <label for="busca-data-ate">Até: <input type="date" id="busca-data-ate"></label>
+      <button type="button" class="btn-limpar-data" id="btn-limpar-datas" onclick="limparDatasBusca()">Limpar datas</button>
+    </div>
     <div id="res" class="hidden" role="region" aria-label="Resultados"></div>
   </div>
   <div class="tools">
@@ -335,7 +356,7 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
     <!-- Área de tópicos COPOM (oculta para usuário comum 'user') -->
     <div id="bloco-topicos-copom">
       <h3>Tópicos e rotinas do COPOM</h3>
-      <button class="btn pri" id="btn-novo-topico" style="width:100%;margin-bottom:8px" onclick="abrirNovoTopico()"><i class="fa-solid fa-plus"></i> Novo artigo / tópico</button>
+      <button class="btn pri" id="btn-novo-topico" style="width:100%;margin-bottom:8px" onclick="abrirNovoTopico()"><i class="fa-solid fa-plus"></i> Novo Alinhamento</button>
       <div id="contador-topicos" class="muted">Carregando...</div>
       <div id="lista-topicos"></div>
     </div>
@@ -346,6 +367,10 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
       <button type="button" id="btn-central-qualidade" class="notif-btn" onclick="abrirCentralFichas()">
         <span><i class="fa-solid fa-folder-open"></i> Central de fichas e notas</span>
         <span class="notif-pill" id="qtd-notif-qualidade">0</span>
+      </button>
+      <button type="button" id="btn-alinhamentos-gerais" class="notif-btn" style="margin-top:8px" onclick="abrirCentralFichas('alinhamentos')">
+        <span><i class="fa-solid fa-bullhorn"></i> Alinhamentos Gerais</span>
+        <span class="notif-pill" id="qtd-alinhamentos-gerais">0</span>
       </button>
       <div id="texto-notif-qualidade" class="muted" style="padding:6px 2px">Visualize fichas, notas e contestações.</div>
     </div>
@@ -393,6 +418,12 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
         <input type="file" id="arquivo" accept="image/*" class="hidden">
 
         <div class="builder-box">
+          <div class="builder-grid">
+            <label class="field">Data do alinhamento (alignment_date)
+              <input type="date" id="fb-alignment-date">
+            </label>
+          </div>
+
           <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
             <label style="display:flex;align-items:center;gap:8px;font-weight:700;cursor:pointer">
               <input type="checkbox" id="chk-eh-form" onchange="toggleFormBuilder(this.checked)">
@@ -514,6 +545,7 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
         <div class="row" id="row-cat"><span>Categoria</span><span id="f-cat"></span></div>
         <div class="row" id="row-art"><span>Artigo</span><span id="f-art"></span></div>
         <div class="row" id="row-vinc"><span>Vinculadas</span><span id="f-vinc"></span></div>
+        <div class="row"><span>Alinhamento</span><span id="f-alinhamento">—</span></div>
         <div class="row"><span>Criado por</span><span id="f-autor">—</span></div>
         <div class="row"><span>Editado por</span><span id="f-editor">—</span></div>
         <div class="row"><span>Atualizado</span><span id="f-data"></span></div>
@@ -547,7 +579,7 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
 </div></div>
 
 <div id="modal-topico" class="modal hidden"><div>
-  <div class="end" style="justify-content:space-between"><h3><i class="fa-solid fa-file-circle-plus"></i> Novo artigo / tópico COPOM</h3><button class="btn" onclick="fecharNovoTopico()">✕</button></div>
+  <div class="end" style="justify-content:space-between"><h3><i class="fa-solid fa-file-circle-plus"></i> Novo Alinhamento COPOM</h3><button class="btn" onclick="fecharNovoTopico()">✕</button></div>
   <p class="muted" style="padding:0">Crie tópicos específicos do COPOM ou formulários de qualidade.</p>
   <form id="form-topico" style="display:grid;gap:10px">
     <label class="field">Título do tópico *
@@ -562,6 +594,9 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
         <option value="Normas e Avisos">Normas e Avisos</option>
         <option value="Geral">Geral</option>
       </select>
+    </label>
+    <label class="field">Data do alinhamento
+      <input type="date" id="t-alignment-date">
     </label>
     <p id="t-msg"></p>
     <div class="end">
@@ -588,10 +623,53 @@ const sb=supabase.createClient(SB_URL,SB_KEY);
 const $=id=>document.getElementById(id);
 const norm=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
 
+function hojeISO(){
+  const d=new Date();
+  const y=d.getFullYear();
+  const m=String(d.getMonth()+1).padStart(2,'0');
+  const day=String(d.getDate()).padStart(2,'0');
+  return `${y}-${m}-${day}`;
+}
+
 const CARGOS_QUALIDADE_E_ACIMA=['qualidade','supervisor','coordenador','gerente','admin'];
 const CARGOS_EDITORES=['editor','qualidade','supervisor','coordenador','gerente','admin'];
 const CARGOS_ARTIGO_NATUREZA=CARGOS_EDITORES;
 const CARGOS_TOPICO_COPOM=CARGOS_EDITORES;
+const SUPERVISORES_AUDITORES=[
+  'Analista de Qualidade — Ingridi',
+  'Supervisor — Anderson',
+  'Supervisor — Gustavo',
+  'Supervisor — Jackson',
+  'Supervisor — Jean',
+  'Coordenador — Beatriz',
+  'Coordenador — Fabiano'
+];
+let ABA_CENTRAL_ATUAL='fichas';
+let ALINHAMENTOS_GERAIS=[];
+
+function carregarAlinhamentosGeraisLocal(){
+  try{
+    const raw=localStorage.getItem('copom_wiki_alinhamentos_gerais_v1');
+    ALINHAMENTOS_GERAIS=raw?JSON.parse(raw):[];
+    if(!Array.isArray(ALINHAMENTOS_GERAIS))ALINHAMENTOS_GERAIS=[];
+  }catch(_){ALINHAMENTOS_GERAIS=[]}
+  const pill=$('qtd-alinhamentos-gerais');
+  if(pill)pill.textContent=String(ALINHAMENTOS_GERAIS.length);
+}
+function salvarAlinhamentosGeraisLocal(){
+  try{localStorage.setItem('copom_wiki_alinhamentos_gerais_v1',JSON.stringify(ALINHAMENTOS_GERAIS));}catch(_){}
+  const pill=$('qtd-alinhamentos-gerais');
+  if(pill)pill.textContent=String(ALINHAMENTOS_GERAIS.length);
+}
+carregarAlinhamentosGeraisLocal();
+
+function fichaEstaContestadaPendente(fc){
+  if(!fc)return false;
+  const temTexto=!!String((fc.respostas&&fc.respostas._contestacao)||'').trim();
+  const atendida=!!(fc.respostas&&fc.respostas._contestacaoAtendida);
+  if(atendida)return false;
+  return temTexto || fc.status==='contestada';
+}
 
 let N=[],A=[],T=[],FICHAS=[];
 let cur=null,quill=null,user=null,role=null,modo='login',sel=new Set(),size=17;
@@ -695,7 +773,7 @@ function atualizarNotificacoesSidebar(){
     blocoTopicos.classList.remove('hidden');
     if(podeGerirFormularios()){
       blocoQual.classList.remove('hidden');
-      const contestadas=FICHAS.filter(f=>!!(f.respostas&&f.respostas._contestacao)||f.status==='contestada');
+      const contestadas=FICHAS.filter(f=>fichaEstaContestadaPendente(f));
       $('qtd-notif-qualidade').textContent=String(FICHAS.length);
       $('btn-central-qualidade').classList.toggle('has-alert',contestadas.length>0);
       $('texto-notif-qualidade').innerHTML=contestadas.length
@@ -1035,42 +1113,94 @@ function resumoCurto(reg){
   if(!t)return d.querySelector('img,iframe,video')?'Contém mídia/anexo.':'Sem texto cadastrado.';
   return t.length>140?t.slice(0,140)+'…':t;
 }
-const dataCurta=iso=>{const d=new Date(iso);return iso&&!isNaN(d)?d.toLocaleDateString('pt-BR'):''};
+const dataCurta=iso=>{
+  if(!iso)return '';
+  const s=String(iso).slice(0,10);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)){
+    const[y,m,day]=s.split('-');
+    return `${day}/${m}/${y}`;
+  }
+  const d=new Date(iso);
+  return !isNaN(d)?d.toLocaleDateString('pt-BR'):'';
+};
+function dataAlinhamentoTimestamp(reg){
+  const raw=reg?.alignment_date||reg?.updated_at||reg?.created_at||0;
+  if(/^\d{4}-\d{2}-\d{2}$/.test(String(raw).slice(0,10))){
+    return new Date(`${String(raw).slice(0,10)}T12:00:00`).getTime()||0;
+  }
+  const d=new Date(raw);
+  return !isNaN(d)?d.getTime():0;
+}
+
+function dataIsoRegistro(reg){
+  const raw=reg?.alignment_date||reg?.created_at||reg?.updated_at||'';
+  const s=String(raw).slice(0,10);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s))return s;
+  const d=new Date(raw);
+  if(!isNaN(d)){
+    const y=d.getFullYear();
+    const m=String(d.getMonth()+1).padStart(2,'0');
+    const day=String(d.getDate()).padStart(2,'0');
+    return `${y}-${m}-${day}`;
+  }
+  return '';
+}
+
+function dentroDoIntervaloData(reg){
+  const de=($('busca-data-de')?.value||'').trim();
+  const ate=($('busca-data-ate')?.value||'').trim();
+  if(!de&&!ate)return true;
+  const iso=dataIsoRegistro(reg);
+  if(!iso)return false;
+  if(de&&iso<de)return false;
+  if(ate&&iso>ate)return false;
+  return true;
+}
+
+function limparDatasBusca(){
+  if($('busca-data-de'))$('busca-data-de').value='';
+  if($('busca-data-ate'))$('busca-data-ate').value='';
+  if($('busca').value.trim()||!$('res').classList.contains('hidden')){
+    pesquisar($('busca').value);
+  }
+}
 
 function renderRecentes(){
   const ul=$('recentes');ul.replaceChildren();
   const itens=[];
 
   if(!ehUsuarioComum()){
-    T.filter(topicoTemConteudo).forEach(t=>{
+    T.filter(t=>!t.eh_formulario&&topicoTemConteudo(t)).forEach(t=>{
       const autorTxt=t.editado_por||t.autor_email||'';
+      const refData=t.alignment_date||t.created_at||t.updated_at;
       itens.push({
-        dataRef:new Date(t.updated_at||t.created_at||0),
+        dataRef:dataAlinhamentoTimestamp(t),
         idSort:t.id,
-        titulo:`${t.eh_formulario?'FORMULÁRIO':'COPOM'} · ${t.titulo}`,
+        titulo:`Alinhamento · ${t.titulo}`,
         resumo:resumoCurto(t),
-        meta:[dataCurta(t.updated_at||t.created_at)?'Atualizado em '+dataCurta(t.updated_at||t.created_at):'',autorTxt?'Por '+autorTxt:''].filter(Boolean).join(' · '),
+        meta:[dataCurta(refData)?'Data: '+dataCurta(refData):'',autorTxt?'Por '+autorTxt:''].filter(Boolean).join(' · '),
         onClick:()=>selecionarTopico(t.id)
       });
     });
   }
 
-  A.filter(temAlgumConteudo).forEach(a=>{
+  A.filter(a=>!a.eh_formulario&&temAlgumConteudo(a)).forEach(a=>{
     const n=N.find(x=>x.artigo_id===a.id);
     const autorTxt=a.editado_por||a.autor_email||'';
+    const refData=a.alignment_date||a.created_at||a.updated_at;
     itens.push({
-      dataRef:new Date(a.updated_at||a.created_at||0),
+      dataRef:dataAlinhamentoTimestamp(a),
       idSort:a.id,
       titulo:n?`${n.id} · ${n.natureza}`:(a.titulo||`Artigo #${a.id}`),
       resumo:resumoCurto(a),
-      meta:[dataCurta(a.updated_at||a.created_at)?'Atualizado em '+dataCurta(a.updated_at||a.created_at):'',autorTxt?'Por '+autorTxt:''].filter(Boolean).join(' · '),
+      meta:[dataCurta(refData)?'Data: '+dataCurta(refData):'',autorTxt?'Por '+autorTxt:''].filter(Boolean).join(' · '),
       onClick:n?()=>selecionarNatureza(n.id):null
     });
   });
 
   itens.sort((a,b)=>(b.dataRef-a.dataRef)||(b.idSort-a.idSort));
-  const top=itens.slice(0,9);
-  if(!top.length){ul.innerHTML='<li class="muted">Nenhum complemento ou tópico publicado até o momento.</li>';return}
+  const top=itens.slice(0,12);
+  if(!top.length){ul.innerHTML='<li class="muted">Nenhum artigo ou alinhamento publicado até o momento.</li>';return}
 
   top.forEach(item=>{
     const li=document.createElement('li'),b=document.createElement('button');
@@ -1088,23 +1218,27 @@ function fecharBusca(){$('res').classList.add('hidden')}
 
 function buscarResultados(raw){
   const termo=norm(raw);
-  if(!termo)return [];
-  const termos=termo.split(/\s+/).filter(Boolean);
+  const termos=termo?termo.split(/\s+/).filter(Boolean):[];
+  const temFiltroData=!!(($('busca-data-de')?.value||'').trim()||($('busca-data-ate')?.value||'').trim());
+  if(!termos.length&&!temFiltroData)return [];
   const resultados=[];
 
   if(!ehUsuarioComum()){
     T.forEach(t=>{
+      if(!dentroDoIntervaloData(t))return;
       const titulo=t.titulo||'';
       const cat=t.categoria||'';
       const texto=textoLimpo(t.conteudo);
       const cfg=normalizarFormConfig(t.form_config);
       const formTexto=t.eh_formulario?cfg.itens.map(i=>`${i.secao||''} ${i.rotulo||''} ${i.detalhe||''} ${(i.opcoes||[]).join(' ')} ${(i.colunas||[]).join(' ')}`).join(' '):'';
       const base=`${titulo} ${cat} ${texto} ${formTexto}`;
-      if(termos.every(k=>norm(base).includes(k))){
+      if(!termos.length||termos.every(k=>norm(base).includes(k))){
+        const dtLbl=dataCurta(dataIsoRegistro(t));
+        const snipBase=termos.length?(trechoBusca(`${texto} ${formTexto}`,termos[0])||cat):cat;
         resultados.push({
-          badge:t.eh_formulario?'Formulário':'Tópico COPOM',
+          badge:t.eh_formulario?'Formulário':'Alinhamento',
           title:titulo,
-          snippet:trechoBusca(`${texto} ${formTexto}`,termos[0])||cat,
+          snippet:[dtLbl?`Data: ${dtLbl}`:'',snipBase].filter(Boolean).join(' · '),
           onClick:()=>{selecionarTopico(t.id);fecharBusca()}
         });
       }
@@ -1113,20 +1247,22 @@ function buscarResultados(raw){
 
   N.forEach(n=>{
     const art=artigoDe(n);
+    if(temFiltroData&&!dentroDoIntervaloData(art))return;
     const textoArt=art?textoLimpo(art.conteudo):'';
     const tituloArt=art?.titulo||'';
     const cfg=art?.eh_formulario?normalizarFormConfig(art.form_config):null;
     const formTexto=cfg?cfg.itens.map(i=>`${i.secao||''} ${i.rotulo||''} ${i.detalhe||''} ${(i.opcoes||[]).join(' ')}`).join(' '):'';
     const combinado=norm(`${n.id||''} ${n.natureza||''} ${tituloArt} ${textoArt} ${formTexto}`);
 
-    if(termos.every(k=>combinado.includes(k))){
+    if(!termos.length||termos.every(k=>combinado.includes(k))){
       const nArt=norm(`${tituloArt} ${textoArt} ${formTexto}`);
       const matchNoTexto=termos.some(k=>nArt.includes(k));
       const snip=matchNoTexto?trechoBusca(`${textoArt} ${formTexto}`,termos.find(k=>nArt.includes(k))||termos[0]):'';
+      const dtLbl=dataCurta(dataIsoRegistro(art));
       resultados.push({
         badge:art?.eh_formulario?'Formulário':(matchNoTexto?'No artigo':'Natureza'),
         title:`${n.id} · ${n.natureza}`,
-        snippet:snip,
+        snippet:[dtLbl?`Data: ${dtLbl}`:'',snip].filter(Boolean).join(' · '),
         onClick:()=>{selecionarNatureza(n.id);fecharBusca()}
       });
     }
@@ -1136,14 +1272,15 @@ function buscarResultados(raw){
 }
 
 function pesquisar(v){
-  const t=norm(v);
-  if(!t)return fecharBusca();
+  const temTexto=!!norm(v);
+  const temData=!!(($('busca-data-de')?.value||'').trim()||($('busca-data-ate')?.value||'').trim());
+  if(!temTexto&&!temData)return fecharBusca();
   const itens=buscarResultados(v);
   const box=$('res');
   box.replaceChildren();
   if(!itens.length){
     const p=document.createElement('p');p.className='muted';
-    p.textContent='Nenhuma natureza, tópico ou formulário encontrado para esse termo.';
+    p.textContent='Nenhum artigo, tópico ou formulário encontrado para esse filtro.';
     box.append(p);
   }else{
     itens.forEach(item=>{
@@ -1159,6 +1296,9 @@ function pesquisar(v){
   }
   box.classList.remove('hidden');
 }
+
+$('busca-data-de').addEventListener('change',()=>pesquisar($('busca').value));
+$('busca-data-ate').addEventListener('change',()=>pesquisar($('busca').value));
 
 $('busca').addEventListener('input',e=>pesquisar(e.target.value));
 $('busca').addEventListener('keydown',e=>{
@@ -1191,8 +1331,9 @@ function abrirFichaDeCentral(fichaId){
   }
 }
 
-function abrirCentralFichas(){
+function abrirCentralFichas(abaPreferida=null){
   if(!user)return abrirAcesso('login');
+  if(abaPreferida)ABA_CENTRAL_ATUAL=abaPreferida;
   cancelarEdicao();cur=null;
   $('home').classList.add('hidden');
   $('artigo').classList.add('hidden');
@@ -1216,7 +1357,9 @@ function abrirCentralFichas(){
         <div class="ficha-lista">
           ${minhas.map(fc=>{
             const nota=fc.respostas?._notaFinal;
-            const contest=fc.respostas?._contestacao;
+            const contestPendente=fichaEstaContestadaPendente(fc);
+            const contestTexto=(fc.respostas?._contestacao||'').trim();
+            const atendida=!!(fc.respostas&&fc.respostas._contestacaoAtendida);
             const visto=fc.respostas?._vistoUsuario;
             const stClass=['finalizada','enviada','contestada','reajustada'].includes(fc.status)?fc.status:'';
             return `
@@ -1225,10 +1368,11 @@ function abrirCentralFichas(){
                   <b>${escapeHtml(fc.titulo_formulario||'Formulário')}</b> ·
                   <span class="status-pill ${stClass}">${escapeHtml(rotuloStatusFicha(fc.status))}</span>
                   ${(nota!==undefined&&nota!==null&&nota!=='')?` · <b>Nota: ${escapeHtml(formatarNotaFicha(fc.respostas))}</b>`:''}
-                  ${contest?` <span class="contest-flag"><i class="fa-solid fa-scale-balanced"></i> Contestada</span>`:''}
+                  ${contestPendente?` <span class="contest-flag"><i class="fa-solid fa-scale-balanced"></i> Contestada</span>`:''}
+                  ${atendida?` <span class="visto-flag"><i class="fa-solid fa-check-double"></i> Contestação atendida</span>`:''}
                   ${visto?` <span class="visto-flag"><i class="fa-solid fa-check"></i> Visto em ${escapeHtml(dataCurta(visto.data)||'')}</span>`:''}
                   <div class="muted" style="padding:3px 0 0">Avaliador: ${escapeHtml(fc.avaliador_email||'—')} · Atualizado: ${escapeHtml(dataCurta(fc.updated_at||fc.created_at)||'—')}</div>
-                  ${contest?`<div class="muted" style="padding:2px 0 0;color:#991b1b"><b>Sua contestação:</b> ${escapeHtml(contest)}</div>`:''}
+                  ${contestTexto?`<div class="muted" style="padding:2px 0 0;color:${contestPendente?'#991b1b':'#065f46'}"><b>Contestação:</b> ${escapeHtml(contestTexto)}${atendida?` — <i>Retorno do supervisor: ${escapeHtml(fc.respostas._respostaSupervisor||'Atendida')}</i>`:''}</div>`:''}
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
                   <button type="button" class="btn pri" onclick="abrirFichaDeCentral(${fc.id})"><i class="fa-solid fa-folder-open"></i> Abrir ficha</button>
@@ -1237,7 +1381,7 @@ function abrirCentralFichas(){
             `;
           }).join('')}
         </div>
-      `:`<p class="muted" style="padding:0">Nenhuma ficha ou formulário foi enviado para <b>${escapeHtml(user.email)}</b> até o momento.</p>`}
+      `:`<p class="muted" style="padding:0">Nenhuma ficha ou formulário enviado para <b>${escapeHtml(user.email)}</b> até o momento.</p>`}
     `;
     window.scrollTo(0,0);
     return;
@@ -1251,7 +1395,7 @@ function abrirCentralFichas(){
     ...T.filter(t=>!!t.eh_formulario).map(t=>({tipo:'Tópico COPOM',nome:t.titulo,id:t.id,kind:'topico'}))
   ];
 
-  const totalContestadas=FICHAS.filter(f=>!!(f.respostas&&f.respostas._contestacao)||f.status==='contestada').length;
+  const totalContestadas=FICHAS.filter(f=>fichaEstaContestadaPendente(f)).length;
   const totalVistos=FICHAS.filter(f=>!!(f.respostas&&f.respostas._vistoUsuario)).length;
   const notasNumericas=FICHAS
     .map(f=>parseFloat(String(f.respostas?._notaFinal??'').replace(',','.')))
@@ -1261,82 +1405,278 @@ function abrirCentralFichas(){
     :'—';
   const podeApagar=podeExcluir();
 
+  const abasHtml=`
+    <div style="display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:10px">
+      <button type="button" class="btn ${ABA_CENTRAL_ATUAL==='fichas'?'pri':''}" onclick="abrirCentralFichas('fichas')">
+        <i class="fa-solid fa-folder-open"></i> Fichas e Contestações (${FICHAS.length})
+      </button>
+      <button type="button" class="btn ${ABA_CENTRAL_ATUAL==='alinhamentos'?'pri':''}" onclick="abrirCentralFichas('alinhamentos')">
+        <i class="fa-solid fa-bullhorn"></i> Alinhamentos Gerais (${ALINHAMENTOS_GERAIS.length})
+      </button>
+      <button type="button" class="btn ${ABA_CENTRAL_ATUAL==='mensal'?'pri':''}" onclick="abrirCentralFichas('mensal')">
+        <i class="fa-solid fa-calendar-check"></i> Relatório Mensal Integrado
+      </button>
+    </div>
+  `;
+
+  let corpoAbaHtml='';
+  if(ABA_CENTRAL_ATUAL==='alinhamentos'){
+    corpoAbaHtml=`
+      <div class="mensal-auto-card">
+        <b>Registrar Novo Alinhamento Geral da Equipe / COPOM</b>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:8px">
+          <input type="text" id="ag-titulo" class="form-line-input" placeholder="Título do alinhamento (ex.: Fraseologia 190 e tempo de resposta)">
+          <select id="ag-supervisor" style="padding:7px;border:1px solid var(--line);border-radius:4px;background:var(--box);color:var(--ink)">
+            ${SUPERVISORES_AUDITORES.map(s=>`<option value="${escapeHtml(s)}">${escapeHtml(s)}</option>`).join('')}
+          </select>
+        </div>
+        <input type="text" id="ag-descricao" class="form-dashed-line" placeholder="Detalhamento da orientação geral aplicada nos formulários e na operação...">
+        <div style="display:flex;justify-content:flex-end;gap:8px">
+          <button type="button" class="btn pri" onclick="adicionarAlinhamentoGeral()"><i class="fa-solid fa-plus"></i> Publicar Alinhamento Geral</button>
+        </div>
+      </div>
+      <div class="ficha-lista">
+        ${ALINHAMENTOS_GERAIS.length?ALINHAMENTOS_GERAIS.map((ag,idx)=>`
+          <div class="ficha-card">
+            <div>
+              <b>${escapeHtml(ag.titulo)}</b> · <span class="status-pill reajustada">${escapeHtml(ag.supervisor||'Supervisor/Auditor')}</span>
+              <div class="muted" style="padding:4px 0 0;color:var(--ink)">${escapeHtml(ag.descricao)}</div>
+              <div class="muted" style="padding:2px 0 0">Registrado por ${escapeHtml(ag.autor||user.email)} em ${escapeHtml(dataCurta(ag.data)||'')}</div>
+            </div>
+            ${podeApagar?`<button type="button" class="btn danger" onclick="excluirAlinhamentoGeral(${idx})"><i class="fa-solid fa-trash"></i></button>`:''}
+          </div>
+        `).join(''):'<p class="muted">Nenhum alinhamento geral cadastrado até o momento.</p>'}
+      </div>
+    `;
+  }else if(ABA_CENTRAL_ATUAL==='mensal'){
+    const mesesDisponiveis=[...new Set([
+      new Date().toISOString().slice(0,7),
+      ...FICHAS.map(f=>(f.updated_at||f.created_at||'').slice(0,7)).filter(x=>/^\d{4}-\d{2}$/.test(x))
+    ])].sort().reverse();
+    const mesSel=($('filtro-mes-relatorio')?.value)||mesesDisponiveis[0]||'';
+    const fichasMes=mesSel?FICHAS.filter(f=>(f.updated_at||f.created_at||'').startsWith(mesSel)):FICHAS;
+    const notasMes=fichasMes
+      .map(f=>parseFloat(String(f.respostas?._notaFinal??'').replace(',','.')))
+      .filter(v=>!isNaN(v)&&isFinite(v));
+    const mediaMes=notasMes.length?(notasMes.reduce((a,b)=>a+b,0)/notasMes.length).toFixed(2):'—';
+    const contestMes=fichasMes.filter(f=>fichaEstaContestadaPendente(f)).length;
+    const atendidasMes=fichasMes.filter(f=>!!(f.respostas&&f.respostas._contestacaoAtendida)).length;
+
+    const porUsuario=new Map();
+    fichasMes.forEach(fc=>{
+      const uEmail=fc.usuario_email||'Sem e-mail';
+      if(!porUsuario.has(uEmail)){
+        porUsuario.set(uEmail,{email:uEmail,qtd:0,somaNotas:0,qtdNotas:0,contestadas:0,vistos:0});
+      }
+      const st=porUsuario.get(uEmail);
+      st.qtd++;
+      const nVal=parseFloat(String(fc.respostas?._notaFinal??'').replace(',','.'));
+      if(!isNaN(nVal)&&isFinite(nVal)){st.somaNotas+=nVal;st.qtdNotas++;}
+      if(fichaEstaContestadaPendente(fc))st.contestadas++;
+      if(fc.respostas&&fc.respostas._vistoUsuario)st.vistos++;
+    });
+
+    corpoAbaHtml=`
+      <div class="mensal-auto-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+          <div>
+            <b>Relatório Mensal Automático — Integrado às Fichas e Monitorias</b>
+            <div class="muted" style="padding:2px 0 0">Consolidado automaticamente a partir das fichas salvas, enviadas, contestadas e finalizadas no sistema.</div>
+          </div>
+          <label style="display:flex;align-items:center;gap:6px;font-size:12.5px">
+            <b>Mês de referência:</b>
+            <select id="filtro-mes-relatorio" onchange="abrirCentralFichas('mensal')" style="padding:6px 8px;border:1px solid var(--line);border-radius:4px;background:var(--box);color:var(--ink)">
+              <option value="">Todos os meses</option>
+              ${mesesDisponiveis.map(m=>`<option value="${escapeHtml(m)}" ${m===mesSel?'selected':''}>${escapeHtml(m)}</option>`).join('')}
+            </select>
+          </label>
+        </div>
+
+        <div class="mensal-grid">
+          <div class="mensal-kpi"><small>Fichas no período</small><b>${fichasMes.length}</b></div>
+          <div class="mensal-kpi"><small>Média mensal consolidada</small><b>${mediaMes}</b></div>
+          <div class="mensal-kpi"><small>Contestações pendentes</small><b style="color:#b91c1b">${contestMes}</b></div>
+          <div class="mensal-kpi"><small>Contestações atendidas</small><b style="color:#065f46">${atendidasMes}</b></div>
+        </div>
+
+        <div class="central-table-wrap">
+          <table class="central-table">
+            <thead>
+              <tr>
+                <th>Analista / Usuário</th>
+                <th>Fichas no Mês</th>
+                <th>Média do Período</th>
+                <th>Vistos</th>
+                <th>Contestação Pendente</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${[...porUsuario.values()].length?[...porUsuario.values()].map(u=>{
+                const medU=u.qtdNotas?(u.somaNotas/u.qtdNotas).toFixed(2):'—';
+                return `
+                  <tr>
+                    <td><b>${escapeHtml(u.email)}</b></td>
+                    <td>${u.qtd}</td>
+                    <td><b>${escapeHtml(medU)}</b></td>
+                    <td>${u.vistos}</td>
+                    <td>${u.contestadas?`<span class="contest-flag">${u.contestadas} pendente(s)</span>`:'<span class="visto-flag">0 pendente</span>'}</td>
+                  </tr>
+                `;
+              }).join(''):`<tr><td colspan="5" class="muted">Sem fichas registradas no período selecionado.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }else{
+    corpoAbaHtml=`
+      <div>
+        <b>Formulários cadastrados no site (${modelosForm.length}):</b>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
+          ${modelosForm.length?modelosForm.map(m=>`
+            <button type="button" class="btn" onclick="${m.kind==='natureza'?`selecionarNatureza(${m.id},true)`:`selecionarTopico(${m.id},true)`}">
+              <i class="fa-solid fa-clipboard-list"></i> ${escapeHtml(m.nome)} <span class="muted" style="padding:0">(${escapeHtml(m.tipo)})</span>
+            </button>
+          `).join(''):'<span class="muted">Nenhum artigo ou tópico marcado como formulário ainda.</span>'}
+        </div>
+      </div>
+
+      <div class="central-table-wrap">
+        <table class="central-table">
+          <thead>
+            <tr>
+              <th>Formulário</th>
+              <th>Usuário destinatário</th>
+              <th>Média</th>
+              <th>Status</th>
+              <th>Contestação / Visto</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${FICHAS.length?FICHAS.map(fc=>{
+              const nota=(fc.respostas?._notaFinal!==undefined&&fc.respostas?._notaFinal!==null&&fc.respostas?._notaFinal!=='')
+                ?`<b>${escapeHtml(formatarNotaFicha(fc.respostas))}</b>`:'<span class="muted">—</span>';
+              const contest=(fc.respostas?._contestacao||'').trim();
+              const pendente=fichaEstaContestadaPendente(fc);
+              const atendida=!!(fc.respostas&&fc.respostas._contestacaoAtendida);
+              const visto=fc.respostas?._vistoUsuario;
+              const stClass=['finalizada','enviada','contestada','reajustada'].includes(fc.status)?fc.status:'';
+
+              let situacaoHtml='<span class="muted">Aguardando retorno</span>';
+              if(pendente){
+                situacaoHtml=`<span class="contest-flag"><i class="fa-solid fa-scale-balanced"></i> CONTESTADA</span><div class="muted" style="padding:3px 0 0;color:#7f1d1d">${escapeHtml(contest)}</div>`;
+              }else if(atendida){
+                situacaoHtml=`<span class="visto-flag"><i class="fa-solid fa-check-double"></i> CONTESTAÇÃO ATENDIDA</span>${contest?`<div class="muted" style="padding:3px 0 0;color:#065f46">${escapeHtml(contest)}</div>`:''}`;
+              }else if(visto){
+                situacaoHtml=`<span class="visto-flag"><i class="fa-solid fa-check"></i> VISTO (${escapeHtml(dataCurta(visto.data)||'')})</span>`;
+              }
+
+              return `
+                <tr>
+                  <td><b>${escapeHtml(fc.titulo_formulario||'Formulário')}</b><div class="muted" style="padding:2px 0 0">Avaliador: ${escapeHtml(fc.avaliador_email||'—')}</div></td>
+                  <td>${escapeHtml(fc.usuario_email||'—')}</td>
+                  <td>${nota}</td>
+                  <td><span class="status-pill ${stClass}">${escapeHtml(rotuloStatusFicha(fc.status))}</span></td>
+                  <td>${situacaoHtml}</td>
+                  <td>
+                    <div style="display:flex;gap:5px;flex-wrap:wrap">
+                      <button type="button" class="btn pri" onclick="abrirFichaDeCentral(${fc.id})">Abrir / Editar</button>
+                      ${pendente?`<button type="button" class="btn ok" onclick="atenderContestacaoRapida(${fc.id})">Atender contestação</button>`:''}
+                      <button type="button" class="btn danger" ${podeApagar?'':'disabled'} onclick="excluirFicha(${fc.id})">Excluir</button>
+                    </div>
+                  </td>
+                </tr>
+              `;
+            }).join(''):`<tr><td colspan="6" class="muted">Nenhuma ficha preenchida ou enviada até o momento.</td></tr>`}
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
   painel.innerHTML=`
     <div class="central-head">
       <div>
         <span class="res-badge">Painel Qualidade / Gestão (${escapeHtml(rotuloCargo(role))})</span>
-        <h2>Todos os formulários, fichas enviadas, médias e contestações</h2>
+        <h2>Central Integrada — Formulários, Alinhamentos e Relatório Mensal</h2>
       </div>
       <button type="button" class="btn" onclick="voltarInicio()"><i class="fa-solid fa-house"></i> Início</button>
     </div>
+
+    ${abasHtml}
 
     <div class="central-stats">
       <div class="stat-chip"><b>Formulários ativos:</b> ${modelosForm.length}</div>
       <div class="stat-chip"><b>Fichas registradas:</b> ${FICHAS.length}</div>
       <div class="stat-chip"><b>Média geral:</b> ${mediaGeral}</div>
-      <div class="stat-chip"><b>Contestadas:</b> <span style="color:#b91c1b;font-weight:700">${totalContestadas}</span></div>
+      <div class="stat-chip"><b>Contestadas pendentes:</b> <span style="color:${totalContestadas?'#b91c1b':'#065f46'};font-weight:700">${totalContestadas}</span></div>
       <div class="stat-chip"><b>Com visto do usuário:</b> <span style="color:#166534;font-weight:700">${totalVistos}</span></div>
     </div>
 
-    <div>
-      <b>Formulários cadastrados no site (${modelosForm.length}):</b>
-      <div style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px">
-        ${modelosForm.length?modelosForm.map(m=>`
-          <button type="button" class="btn" onclick="${m.kind==='natureza'?`selecionarNatureza(${m.id},true)`:`selecionarTopico(${m.id},true)`}">
-            <i class="fa-solid fa-clipboard-list"></i> ${escapeHtml(m.nome)} <span class="muted" style="padding:0">(${escapeHtml(m.tipo)})</span>
-          </button>
-        `).join(''):'<span class="muted">Nenhum artigo ou tópico marcado como formulário ainda.</span>'}
-      </div>
-    </div>
-
-    <div class="central-table-wrap">
-      <table class="central-table">
-        <thead>
-          <tr>
-            <th>Formulário</th>
-            <th>Usuário destinatário</th>
-            <th>Média</th>
-            <th>Status</th>
-            <th>Contestação / Visto</th>
-            <th>Ações</th>
-          </tr>
-        </thead>
-        <tbody>
-          ${FICHAS.length?FICHAS.map(fc=>{
-            const nota=(fc.respostas?._notaFinal!==undefined&&fc.respostas?._notaFinal!==null&&fc.respostas?._notaFinal!=='')
-              ?`<b>${escapeHtml(formatarNotaFicha(fc.respostas))}</b>`:'<span class="muted">—</span>';
-            const contest=(fc.respostas?._contestacao||'').trim();
-            const visto=fc.respostas?._vistoUsuario;
-            const stClass=['finalizada','enviada','contestada','reajustada'].includes(fc.status)?fc.status:'';
-
-            let situacaoHtml='<span class="muted">Aguardando retorno</span>';
-            if(contest){
-              situacaoHtml=`<span class="contest-flag"><i class="fa-solid fa-scale-balanced"></i> CONTESTADA</span><div class="muted" style="padding:3px 0 0;color:#7f1d1d">${escapeHtml(contest)}</div>`;
-            }else if(visto){
-              situacaoHtml=`<span class="visto-flag"><i class="fa-solid fa-check"></i> VISTO (${escapeHtml(dataCurta(visto.data)||'')})</span>`;
-            }
-
-            return `
-              <tr>
-                <td><b>${escapeHtml(fc.titulo_formulario||'Formulário')}</b><div class="muted" style="padding:2px 0 0">Avaliador: ${escapeHtml(fc.avaliador_email||'—')}</div></td>
-                <td>${escapeHtml(fc.usuario_email||'—')}</td>
-                <td>${nota}</td>
-                <td><span class="status-pill ${stClass}">${escapeHtml(rotuloStatusFicha(fc.status))}</span></td>
-                <td>${situacaoHtml}</td>
-                <td>
-                  <div style="display:flex;gap:5px;flex-wrap:wrap">
-                    <button type="button" class="btn pri" onclick="abrirFichaDeCentral(${fc.id})">Abrir / Editar</button>
-                    <button type="button" class="btn danger" ${podeApagar?'':'disabled'} onclick="excluirFicha(${fc.id})">Excluir</button>
-                  </div>
-                </td>
-              </tr>
-            `;
-          }).join(''):`<tr><td colspan="6" class="muted">Nenhuma ficha preenchida ou enviada até o momento.</td></tr>`}
-        </tbody>
-      </table>
-    </div>
+    ${corpoAbaHtml}
   `;
   window.scrollTo(0,0);
+}
+
+function adicionarAlinhamentoGeral(){
+  if(!podeGerirFormularios())return alert('Apenas usuários com permissão podem registrar alinhamentos gerais.');
+  const titulo=($('ag-titulo')?.value||'').trim();
+  const descricao=($('ag-descricao')?.value||'').trim();
+  const supSel=$('ag-supervisor')?.value||'';
+  const supervisor=(supSel&&supSel!=='Selecione o Supervisor / Auditor...')?supSel:(user?.email||'Supervisor/Auditor');
+  if(!titulo||!descricao)return alert('Preencha o título e a descrição do alinhamento geral.');
+  ALINHAMENTOS_GERAIS.unshift({
+    id:Date.now(),
+    titulo,
+    descricao,
+    supervisor,
+    autor:user?.email||'qualidade',
+    data:new Date().toISOString()
+  });
+  salvarAlinhamentosGeraisLocal();
+  abrirCentralFichas('alinhamentos');
+}
+
+function excluirAlinhamentoGeral(idx){
+  if(!podeExcluir())return alert('Apenas Qualidade para cima pode excluir.');
+  if(idx<0||idx>=ALINHAMENTOS_GERAIS.length)return;
+  ALINHAMENTOS_GERAIS.splice(idx,1);
+  salvarAlinhamentosGeraisLocal();
+  abrirCentralFichas('alinhamentos');
+}
+
+async function atenderContestacaoRapida(fichaId){
+  if(!podeGerirFormularios())return alert('Apenas Qualidade / Supervisor pode atender contestações.');
+  const fc=FICHAS.find(x=>Number(x.id)===Number(fichaId));
+  if(!fc)return;
+  const respostaSup=prompt('Parecer / resposta do Supervisor ou Auditor para a contestação (opcional):','Contestação analisada e atendida pela supervisão/qualidade.');
+  if(respostaSup===null)return;
+  const novasRespostas={
+    ...(fc.respostas||{}),
+    _contestacaoAtendida:true,
+    _respostaSupervisor:respostaSup.trim()||'Atendida pela supervisão/qualidade',
+    _atendidaPor:user?.email||rotuloCargo(role),
+    _atendidaEm:new Date().toISOString()
+  };
+  try{
+    const{error}=await sb.from('FICHAS_PREENCHIDAS').update({
+      status:'reajustada',
+      respostas:novasRespostas,
+      updated_at:new Date().toISOString()
+    }).eq('id',fichaId);
+    if(error)throw error;
+    if(Number(fichaAtivaId)===Number(fichaId)){
+      respostasRascunho={...novasRespostas,_status:'reajustada'};
+    }
+    await carregarFichasPreenchidas();
+    if(!$('central-fichas').classList.contains('hidden'))abrirCentralFichas('fichas');
+    else reabrirAtualSemLimpar();
+    alert('Contestação marcada como atendida! O alerta vermelho pendente foi removido.');
+  }catch(err){
+    console.error(err);
+    alert('Erro ao atender contestação: '+err.message);
+  }
 }
 
 function montarToc(){
@@ -2215,7 +2555,7 @@ function montarFormularioInterativo(tituloStr,cfg,htmlExtra){
       const salvo=(respostasRascunho[chave]&&typeof respostasRascunho[chave]==='object')?respostasRascunho[chave]:{};
       const legs=Array.isArray(item.assinaturas)&&item.assinaturas.length===2
         ?item.assinaturas
-        :['Assinatura do Supervisor / Auditor de Qualidade','Ciente do Operador Auditado (Data: ____/____/2026)'];
+        :['Supervisor / Auditor de Qualidade','Ciência / Assinatura do Analista Avaliado'];
 
       const signGrid=document.createElement('div');
       signGrid.className='form-sign-grid';
@@ -2224,37 +2564,94 @@ function montarFormularioInterativo(tituloStr,cfg,htmlExtra){
 
       const boxEsq=document.createElement('div');
       boxEsq.className='form-sign-box';
-      const inpEsq=document.createElement('input');
-      inpEsq.type='text';
-      inpEsq.className='form-sign-input';
-      inpEsq.dataset.signSide='esq';
-      inpEsq.value=salvo.esq||'';
-      inpEsq.disabled=!isGestor;
-      inpEsq.placeholder=isGestor?'Assinar / nome do auditor...':'';
+      const selSup=document.createElement('select');
+      selSup.className='form-sign-input';
+      selSup.style.cssText='text-align:center;padding:6px 8px;border:1px solid #94a3b8;border-radius:4px;background:#fff;color:#0f172a;font-weight:600';
+      selSup.dataset.signSide='esq';
+      selSup.disabled=!isGestor;
+      const opcoesSup=[...SUPERVISORES_AUDITORES];
+      if(salvo.esq&&!opcoesSup.includes(salvo.esq))opcoesSup.splice(1,0,salvo.esq);
+      opcoesSup.forEach((optName,i)=>{
+        const o=document.createElement('option');
+        o.value=i===0?'':optName;
+        o.textContent=optName;
+        if((i===0&&!salvo.esq)||(salvo.esq===optName))o.selected=true;
+        selSup.append(o);
+      });
       const capEsq=document.createElement('div');
       capEsq.className='form-sign-caption';
-      capEsq.textContent=legs[0];
-      boxEsq.append(inpEsq,capEsq);
+      capEsq.textContent=legs[0]||'Supervisor / Auditor de Qualidade';
+      boxEsq.append(selSup,capEsq);
 
-      const podeDir=isGestor||(quemPreencheEfetivo(chave,item)==='usuario');
+      const podeAnalista=isGestor||(quemPreencheEfetivo(chave,item)==='usuario')||ehUsuarioComum();
       const boxDir=document.createElement('div');
       boxDir.className='form-sign-box';
-      const inpDir=document.createElement('input');
-      inpDir.type='text';
-      inpDir.className='form-sign-input';
-      inpDir.dataset.signSide='dir';
-      inpDir.value=salvo.dir||'';
-      inpDir.disabled=!podeDir;
-      inpDir.placeholder=podeDir?'Assinatura / ciência e data...':'';
+      const anaBox=document.createElement('div');
+      anaBox.className='sign-analyst-box'+(salvo.dir?' signed':'');
+      anaBox.dataset.signSide='dir';
+
+      const hidAna=document.createElement('input');
+      hidAna.type='hidden';
+      hidAna.dataset.signSide='dir';
+      hidAna.value=salvo.dir||'';
+
+      const stampEl=document.createElement('div');
+      stampEl.className='sign-stamp';
+      stampEl.textContent=salvo.dir||'Aguardando assinatura digital do analista';
+
+      const metaAna=document.createElement('div');
+      metaAna.className='muted';
+      metaAna.style.padding='0';
+      metaAna.textContent=salvo.dirData?`Assinado digitalmente em ${salvo.dirData}`:'Confirmação eletrônica de ciência do analista';
+
+      const btnAssinarAna=document.createElement('button');
+      btnAssinarAna.type='button';
+      btnAssinarAna.className=salvo.dir?'btn ok':'btn pri';
+      btnAssinarAna.disabled=!podeAnalista;
+      btnAssinarAna.innerHTML=salvo.dir
+        ?'<i class="fa-solid fa-rotate-left"></i> Atualizar / Revogar assinatura'
+        :'<i class="fa-solid fa-signature"></i> Assinar como Analista';
+      btnAssinarAna.onclick=()=>{
+        const nomePadrao=salvo.dir||(user?.email||'Analista COPOM');
+        const assinaturaDigitada=prompt('Confirme seu nome ou matrícula para assinar digitalmente:',nomePadrao);
+        if(assinaturaDigitada===null)return;
+        const limpo=assinaturaDigitada.trim();
+        if(!limpo)return alert('Informe o nome ou matrícula para registrar a assinatura.');
+        const agoraStr=new Date().toLocaleString('pt-BR');
+        hidAna.value=limpo;
+        hidAna.dataset.signDate=agoraStr;
+        stampEl.textContent=limpo;
+        metaAna.textContent=`Assinado digitalmente em ${agoraStr}`;
+        anaBox.classList.add('signed');
+        btnAssinarAna.className='btn ok';
+        btnAssinarAna.innerHTML='<i class="fa-solid fa-rotate-left"></i> Atualizar / Revogar assinatura';
+      };
+
+      anaBox.append(hidAna,stampEl,metaAna,btnAssinarAna);
       const capDir=document.createElement('div');
       capDir.className='form-sign-caption';
-      capDir.append(legs[1],' ',criarSeletorPermissaoItem(chave,item,isGestor));
-      boxDir.append(inpDir,capDir);
+      capDir.append(legs[1]||'Assinatura do Analista',' ',criarSeletorPermissaoItem(chave,item,isGestor));
+      boxDir.append(anaBox,capDir);
 
       signGrid.append(boxEsq,boxDir);
       sheet.append(signGrid);
     });
   }
+
+  const agBox=document.createElement('div');
+  agBox.className='alinhamentos-gerais-box';
+  agBox.innerHTML=`
+    <div class="alinhamentos-gerais-head">
+      <div><i class="fa-solid fa-bullhorn"></i> <b>Alinhamentos Gerais da Operação / Qualidade</b></div>
+      <button type="button" class="btn" onclick="abrirCentralFichas('alinhamentos')"><i class="fa-solid fa-up-right-from-square"></i> Gerenciar na aba Alinhamentos Gerais</button>
+    </div>
+    ${ALINHAMENTOS_GERAIS.length?`
+      <ul style="margin:0;padding-left:18px;display:grid;gap:4px;font-size:12.5px">
+        ${ALINHAMENTOS_GERAIS.slice(0,5).map(ag=>`<li><b>${escapeHtml(ag.titulo)}</b> (${escapeHtml(ag.supervisor||'Equipe')}): ${escapeHtml(ag.descricao)}</li>`).join('')}
+      </ul>
+    `:'<div class="muted" style="padding:0">Nenhum alinhamento geral registrado ainda. Clique no botão ao lado para adicionar.</div>'}
+  `;
+  sheet.append(agBox);
 
   const contestTexto=respostasRascunho._contestacao||'';
   const vistoInfo=respostasRascunho._vistoUsuario||null;
@@ -2389,9 +2786,12 @@ function coletarRespostasTela(){
   });
 
   runner.querySelectorAll('.form-sign-grid[data-q-key]').forEach(grid=>{
+    const elEsq=grid.querySelector('[data-sign-side="esq"]');
+    const elDir=grid.querySelector('[data-sign-side="dir"]');
     out[grid.dataset.qKey]={
-      esq:grid.querySelector('input[data-sign-side="esq"]')?.value||'',
-      dir:grid.querySelector('input[data-sign-side="dir"]')?.value||''
+      esq:elEsq?.value||'',
+      dir:elDir?.value||'',
+      dirData:elDir?.dataset?.signDate||(respostasRascunho[grid.dataset.qKey]?.dirData||'')
     };
   });
 
@@ -2455,12 +2855,21 @@ async function persistirFicha(novoStatus){
       fichaAtivaId=data.id;
     }
     respostasRascunho={...respostas,_destinatarioEmail:destEmail,_status:novoStatus,_contestacao:contestAtual};
+    if(respostas._contestacao && (novoStatus==='reajustada'||novoStatus==='finalizada')){
+      const fecharContest=confirm('Esta ficha possui contestação registrada. Deseja marcar a contestação como ATENDIDA e remover o alerta vermelho pendente?');
+      if(fecharContest){
+        respostas._contestacaoAtendida=true;
+        respostas._atendidaPor=user?.email||rotuloCargo(role);
+        respostas._atendidaEm=new Date().toISOString();
+        await sb.from('FICHAS_PREENCHIDAS').update({respostas}).eq('id',fichaAtivaId);
+      }
+    }
     await carregarFichasPreenchidas();
     if($('fc-status-label')){
       $('fc-status-label').textContent=rotuloStatusFicha(novoStatus).toUpperCase();
       $('fc-status-label').className=`status-pill ${novoStatus}`;
     }
-    alert(`Ficha salva como "${rotuloStatusFicha(novoStatus)}"! Nota: ${formatarNotaFicha(respostas)}`);
+    alert(`Ficha salva como "${rotuloStatusFicha(novoStatus)}" e integrada ao Relatório Mensal! Nota: ${formatarNotaFicha(respostas)}`);
   }catch(err){
     console.error(err);
     alert('Erro ao salvar ficha: '+err.message);
@@ -2560,6 +2969,7 @@ function selecionarNatureza(id,limpar=true){
   const autorInfo=art?(art.editado_por||art.autor_email):'';
   $('subtitulo').textContent=[
     vinc.length?`Compartilhado com ${vinc.length} ${vinc.length===1?'outra natureza':'outras naturezas'}.`:'Item exclusivo desta natureza.',
+    art?.alignment_date?`Alinhamento: ${dataCurta(art.alignment_date)}`:'',
     autorInfo?`Último registro por: ${autorInfo}`:''
   ].filter(Boolean).join(' · ');
 
@@ -2579,6 +2989,7 @@ function selecionarNatureza(id,limpar=true){
   $('f-cod').textContent=n.id;
   $('f-art').textContent=art?'#'+art.id:'—';
   $('f-vinc').textContent=vinc.length;
+  $('f-alinhamento').textContent=art?.alignment_date?(dataCurta(art.alignment_date)||'—'):'—';
   $('f-autor').textContent=art?.autor_email||'—';
   $('f-editor').textContent=art?.editado_por||'—';
   $('f-data').textContent=art?(dataCurta(art.updated_at||art.created_at)||'—'):'—';
@@ -2598,7 +3009,11 @@ function selecionarTopico(id,limpar=true){
   $('aba-tipo').textContent=t.eh_formulario?'Formulário COPOM':'Tópico COPOM';
   $('titulo').textContent=t.titulo;
   const autorInfo=t.editado_por||t.autor_email;
-  $('subtitulo').textContent=`Categoria: ${t.categoria||'Geral'}${autorInfo?` · Último registro por: ${autorInfo}`:''}`;
+  $('subtitulo').textContent=[
+    `Categoria: ${t.categoria||'Geral'}`,
+    t.alignment_date?`Alinhamento: ${dataCurta(t.alignment_date)}`:'',
+    autorInfo?`Último registro por: ${autorInfo}`:''
+  ].filter(Boolean).join(' · ');
   $('vinculos').replaceChildren();
 
   $('ficha-titulo').textContent='Ficha do tópico';
@@ -2607,6 +3022,7 @@ function selecionarTopico(id,limpar=true){
   $('row-art').classList.add('hidden');
   $('row-vinc').classList.add('hidden');
   $('f-cat').textContent=t.categoria||'Geral';
+  $('f-alinhamento').textContent=t.alignment_date?(dataCurta(t.alignment_date)||'—'):'—';
   $('f-autor').textContent=t.autor_email||'—';
   $('f-editor').textContent=t.editado_por||'—';
   $('f-data').textContent=dataCurta(t.updated_at||t.created_at)||'—';
@@ -2621,6 +3037,7 @@ function abrirNovoTopico(){
   if(!podeCriarTopico())return alert('Faça login para criar tópicos.');
   $('t-titulo').value='';
   $('t-cat').value='Formulários e Fichas';
+  $('t-alignment-date').value=hojeISO();
   $('t-msg').textContent='';
   $('modal-topico').classList.remove('hidden');
   $('t-titulo').focus();
@@ -2632,13 +3049,14 @@ $('form-topico').addEventListener('submit',async e=>{
   if(!podeCriarTopico())return alert('Acesso negado.');
   const titulo=$('t-titulo').value.trim();
   const categoria=$('t-cat').value;
+  const alignment_date=$('t-alignment-date').value||hojeISO();
   if(!titulo){$('t-msg').textContent='Informe o título do tópico.';return}
   $('t-ok').disabled=true;$('t-msg').textContent='Criando tópico...';
   try{
     const quem=user?.email||'editor';
     const{data,error}=await sb
       .from('TOPICOS_COPOM')
-      .insert([{titulo,categoria,conteudo:'',autor_email:quem,editado_por:quem}])
+      .insert([{titulo,categoria,alignment_date,conteudo:'',autor_email:quem,editado_por:quem}])
       .select().single();
     if(error)throw error;
     fecharNovoTopico();
@@ -2842,7 +3260,7 @@ function aplicarModeloManual190P4a6(){
       {tipo:'x_unica',quemPreenche:'qualidade',checkEsq:false,secao:'Classificação do Operador e Providência Gerencial',rotulo:'Providência Gerencial:',opcoes:['Manutenção na Escala / Elogio','Feedback Corretivo em Sala','Trilha de Reciclagem Técnica'],valoresOpcoes:[0,0,0],colunas:[]},
       {tipo:'fechamento_alinhamento',quemPreenche:'usuario',checkEsq:false,secao:'Alinhamento e Observações da Monitoria',rotulo:'Pontos Fortes e Não Conformidades Observadas:',detalhe:'',opcoes:[],valoresOpcoes:[],colunas:[]},
       {tipo:'fechamento_alinhamento',quemPreenche:'usuario',checkEsq:false,secao:'Alinhamento e Observações da Monitoria',rotulo:'Ação Corretiva Acordada:',detalhe:'',opcoes:[],valoresOpcoes:[],colunas:[]},
-      {tipo:'assinaturas',quemPreenche:'usuario',checkEsq:false,secao:'',rotulo:'',opcoes:[],valoresOpcoes:[],colunas:[],assinaturas:['Assinatura do Supervisor / Auditor de Qualidade','Ciente do Operador Auditado (Data: ____/____/2026)']}
+      {tipo:'assinaturas',quemPreenche:'usuario',checkEsq:false,secao:'',rotulo:'',opcoes:[],valoresOpcoes:[],colunas:[],assinaturas:['Supervisor / Auditor de Qualidade','Assinatura Digital do Analista']}
     ]
   };
   sincronizarCamposBuilderNaTela();
@@ -2870,7 +3288,7 @@ function aplicarModeloMonitoriaSemanal(){
       {tipo:'alinhamento',quemPreenche:'qualidade',checkEsq:false,secao:'Critérios de Avaliação',rotulo:'4.1 Fluxo no Sistema',detalhe:'Registro no CAD/SADE e prioridade correta.',opcoes:['Sim','Não','N/A'],valoresOpcoes:[10,0,0],colunas:[]},
       {tipo:'fechamento_alinhamento',quemPreenche:'usuario',checkEsq:false,secao:'Alinhamento e Preenchimento Final',rotulo:'Pontos Fortes e Não Conformidades Observadas:',detalhe:'',opcoes:[],valoresOpcoes:[],colunas:[]},
       {tipo:'fechamento_alinhamento',quemPreenche:'usuario',checkEsq:false,secao:'Alinhamento e Preenchimento Final',rotulo:'Ação Corretiva Acordada:',detalhe:'',opcoes:[],valoresOpcoes:[],colunas:[]},
-      {tipo:'assinaturas',quemPreenche:'usuario',checkEsq:false,secao:'',rotulo:'',opcoes:[],valoresOpcoes:[],colunas:[],assinaturas:['Assinatura do Supervisor / Auditor de Qualidade','Ciente do Operador Auditado (Data: ____/____/2026)']}
+      {tipo:'assinaturas',quemPreenche:'usuario',checkEsq:false,secao:'',rotulo:'',opcoes:[],valoresOpcoes:[],colunas:[],assinaturas:['Supervisor / Auditor de Qualidade','Assinatura Digital do Analista']}
     ]
   };
   sincronizarCamposBuilderNaTela();
@@ -2894,7 +3312,7 @@ function aplicarModeloFicha190(){
       {tipo:'tabela',quemPreenche:'qualidade',checkEsq:false,secao:'Histórico das Auditorias Realizadas no Período',rotulo:'Histórico',opcoes:[],valoresOpcoes:[],colunas:['Data (____/____/2026)','Protocolo CAD','Duração (__m __s)','Média Final','Principal Ponto Observado']},
       {tipo:'fechamento_alinhamento',quemPreenche:'usuario',checkEsq:false,secao:'Feedback, Plano de Ação (PDCA) e Providência Gerencial',rotulo:'Pontos Fortes e Não Conformidades Observadas:',detalhe:'',opcoes:[],valoresOpcoes:[],colunas:[]},
       {tipo:'fechamento_alinhamento',quemPreenche:'usuario',checkEsq:false,secao:'Feedback, Plano de Ação (PDCA) e Providência Gerencial',rotulo:'Ação Corretiva Acordada:',detalhe:'',opcoes:[],valoresOpcoes:[],colunas:[]},
-      {tipo:'assinaturas',quemPreenche:'usuario',checkEsq:false,secao:'',rotulo:'',opcoes:[],valoresOpcoes:[],colunas:[],assinaturas:['Assinatura do Supervisor / Auditor de Qualidade','Ciente do Operador Avaliado (Data: ____/____/2026)']}
+      {tipo:'assinaturas',quemPreenche:'usuario',checkEsq:false,secao:'',rotulo:'',opcoes:[],valoresOpcoes:[],colunas:[],assinaturas:['Supervisor / Auditor de Qualidade','Assinatura Digital do Analista']}
     ]
   };
   sincronizarCamposBuilderNaTela();
@@ -2941,6 +3359,7 @@ function ativarEdicao(){
   }
 
   quill.root.innerHTML=reg?.conteudo||'';
+  $('fb-alignment-date').value=String(reg?.alignment_date||'').slice(0,10)||hojeISO();
   rascunhoForm=normalizarFormConfig(reg?.form_config);
   toggleFormBuilder(!!reg?.eh_formulario);
   sincronizarCamposBuilderNaTela();
@@ -2985,25 +3404,45 @@ function inserirPorLink(){
   quill.setSelection(r.index+1,0,'user');
 }
 
-function coletarPayloadEdicao(tituloPadrao,existente){
-  const ehForm=$('chk-eh-form').checked;
-  const formConfig={
-    subtitulo:$('fb-subtitulo').value.trim()||'Sistema Integrado de Qualidade e Eficiência Operacional • Manual Normativo 190',
-    headerCor:$('fb-header-cor').value||'#1e3a5f',
-    accentCor:$('fb-accent-cor').value||'#1e3a5f',
-    bgCor:$('fb-bg-cor').value||'#ffffff',
-    formato:$('fb-formato').value||'padrao',
-    itens:rascunhoForm.itens
+async function insertComFallbackAlignmentDate(tabela, payload) {
+  let res = await sb.from(tabela).insert([payload]).select().single();
+  if (res.error && res.error.code === 'PGRST204' && /alignment_date/i.test(res.error.message || '')) {
+    const { alignment_date, ...semData } = payload;
+    res = await sb.from(tabela).insert([semData]).select().single();
+  }
+  return res;
+}
+
+async function updateComFallbackAlignmentDate(tabela, id, payload) {
+  let res = await sb.from(tabela).update(payload).eq('id', id);
+  if (res.error && res.error.code === 'PGRST204' && /alignment_date/i.test(res.error.message || '')) {
+    const { alignment_date, ...semData } = payload;
+    res = await sb.from(tabela).update(semData).eq('id', id);
+  }
+  return res;
+}
+
+function coletarPayloadEdicao(tituloPadrao, existente) {
+  const ehForm = $('chk-eh-form').checked;
+  const alignmentDate = $('fb-alignment-date').value || String(existente?.alignment_date || '').slice(0, 10) || hojeISO();
+  const formConfig = {
+    subtitulo: $('fb-subtitulo').value.trim() || 'Sistema Integrado de Qualidade e Eficiência Operacional • Manual Normativo 190',
+    headerCor: $('fb-header-cor').value || '#1e3a5f',
+    accentCor: $('fb-accent-cor').value || '#1e3a5f',
+    bgCor: $('fb-bg-cor').value || '#ffffff',
+    formato: $('fb-formato').value || 'padrao',
+    itens: rascunhoForm.itens
   };
-  const quem=user?.email||'editor';
+  const quem = user?.email || 'editor';
   return {
-    titulo:existente?.titulo||tituloPadrao,
-    conteudo:quill.root.innerHTML,
-    eh_formulario:ehForm,
-    form_config:formConfig,
-    autor_email:existente?.autor_email||quem,
-    editado_por:quem,
-    updated_at:new Date().toISOString()
+    titulo: existente?.titulo || tituloPadrao,
+    conteudo: quill.root.innerHTML,
+    alignment_date: alignmentDate,
+    eh_formulario: ehForm,
+    form_config: formConfig,
+    autor_email: existente?.autor_email || quem,
+    editado_por: quem,
+    updated_at: new Date().toISOString()
   };
 }
 
@@ -3014,43 +3453,43 @@ async function salvarAtual(){
   return salvarTopico();
 }
 
-async function salvarArtigoNatureza(){
-  const n=N.find(x=>x.id===cur.id);if(!n)return;
-  const b=$('btn-salvar');b.disabled=true;b.textContent='Salvando...';
-  try{
-    const atual=artigoDe(n);
-    const payload=coletarPayloadEdicao(n.natureza,atual);
-    if(conteudoVazio(payload.conteudo)&&!payload.eh_formulario){
-      if(n.artigo_id)await excluirArtigoNatureza(true);else cancelarEdicao();
+async function salvarArtigoNatureza() {
+  const n = N.find(x => x.id === cur.id); if (!n) return;
+  const b = $('btn-salvar'); b.disabled = true; b.textContent = 'Salvando...';
+  try {
+    const atual = artigoDe(n);
+    const payload = coletarPayloadEdicao(n.natureza, atual);
+    if (conteudoVazio(payload.conteudo) && !payload.eh_formulario) {
+      if (n.artigo_id) await excluirArtigoNatureza(true); else cancelarEdicao();
       return;
     }
-    if(n.artigo_id){
-      const{error}=await sb.from('ARTIGOS').update(payload).eq('id',n.artigo_id);
-      if(error)throw error;
-    }else{
-      const{data,error}=await sb.from('ARTIGOS').insert([payload]).select().single();
-      if(error)throw error;
-      const e2=await sb.from('NATUREZAS').update({artigo_id:data.id}).eq('id',n.id);
-      if(e2.error)throw e2.error;
+    if (n.artigo_id) {
+      const { error } = await updateComFallbackAlignmentDate('ARTIGOS', n.artigo_id, payload);
+      if (error) throw error;
+    } else {
+      const { data, error } = await insertComFallbackAlignmentDate('ARTIGOS', payload);
+      if (error) throw error;
+      const e2 = await sb.from('NATUREZAS').update({ artigo_id: data.id }).eq('id', n.id);
+      if (e2.error) throw e2.error;
     }
-    formIniciado=false;fichaAtivaId=null;
-    await carregarDados();selecionarNatureza(n.id,false);cancelarEdicao();
-  }catch(err){console.error(err);alert('Erro ao salvar: '+err.message)}
-  finally{b.disabled=false;b.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Salvar alterações';uiPermissoes()}
+    formIniciado = false; fichaAtivaId = null;
+    await carregarDados(); selecionarNatureza(n.id, false); cancelarEdicao();
+  } catch (err) { console.error(err); alert('Erro ao salvar: ' + err.message); }
+  finally { b.disabled = false; b.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Salvar alterações'; uiPermissoes(); }
 }
 
-async function salvarTopico(){
-  if(!podeCriarTopico())return alert('Acesso negado.');
-  const t=T.find(x=>x.id===cur.id);if(!t)return;
-  const b=$('btn-salvar');b.disabled=true;b.textContent='Salvando...';
-  try{
-    const payload=coletarPayloadEdicao(t.titulo,t);
-    const{error}=await sb.from('TOPICOS_COPOM').update(payload).eq('id',t.id);
-    if(error)throw error;
-    formIniciado=false;fichaAtivaId=null;
-    await carregarDados();selecionarTopico(t.id,false);cancelarEdicao();
-  }catch(err){console.error(err);alert('Erro ao salvar tópico: '+err.message)}
-  finally{b.disabled=false;b.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Salvar alterações';uiPermissoes()}
+async function salvarTopico() {
+  if (!podeCriarTopico()) return alert('Acesso negado.');
+  const t = T.find(x => x.id === cur.id); if (!t) return;
+  const b = $('btn-salvar'); b.disabled = true; b.textContent = 'Salvando...';
+  try {
+    const payload = coletarPayloadEdicao(t.titulo, t);
+    const { error } = await updateComFallbackAlignmentDate('TOPICOS_COPOM', t.id, payload);
+    if (error) throw error;
+    formIniciado = false; fichaAtivaId = null;
+    await carregarDados(); selecionarTopico(t.id, false); cancelarEdicao();
+  } catch (err) { console.error(err); alert('Erro ao salvar tópico: ' + err.message); }
+  finally { b.disabled = false; b.innerHTML = '<i class="fa-solid fa-floppy-disk"></i> Salvar alterações'; uiPermissoes(); }
 }
 
 async function excluirAtual(silencioso=false){
@@ -3123,10 +3562,11 @@ async function salvarVinculos(){
   const b=$('v-salvar');b.disabled=true;b.textContent='Vinculando...';
   try{
     const quem=user?.email||'editor';
+    const hoje=hojeISO();
     let mestre=n.artigo_id;
     if(!mestre)for(const id of sel){const x=N.find(y=>y.id===id);if(x?.artigo_id){mestre=x.artigo_id;break}}
     if(!mestre){
-      const{data,error}=await sb.from('ARTIGOS').insert([{titulo:n.natureza,conteudo:'',autor_email:quem,editado_por:quem}]).select().single();
+      const{data,error}=await sb.from('ARTIGOS').insert([{titulo:n.natureza,conteudo:'',alignment_date:hoje,autor_email:quem,editado_por:quem}]).select().single();
       if(error)throw error;mestre=data.id;
     }
     const e1=await sb.from('NATUREZAS').update({artigo_id:mestre}).in('id',[...sel]);
