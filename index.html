@@ -304,6 +304,172 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
 .mensal-kpi{border:1px solid var(--line);background:var(--box);border-radius:5px;padding:8px 10px}
 .mensal-kpi b{display:block;font-size:16px;color:var(--accent)}
 .mensal-kpi small{color:var(--muted);font-size:11px}
+
+/* ===== Aba dedicada: Alinhamentos Gerais (Feed estilo Teams/Comunicados) ===== */
+.ag-view{max-width:960px;margin:0 auto;display:grid;gap:16px}
+.ag-topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ag-topbar h1{margin:0;font:400 clamp(24px,2.6vw,32px)/1.2 Georgia,serif}
+.ag-filter-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:12px 14px;border:1px solid var(--line);background:var(--box);border-radius:8px}
+.ag-filter-bar input[type=search]{flex:1;min-width:210px;padding:8px 11px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-size:13.5px}
+.ag-filter-bar label{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--muted)}
+.ag-filter-bar input[type=date]{padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--paper);color:var(--ink);font-size:12px}
+
+.ag-composer{border:1px solid var(--line);background:var(--paper);border-radius:10px;padding:16px;box-shadow:0 2px 10px rgba(15,23,42,.05);display:grid;gap:12px}
+.ag-composer-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.ag-composer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}
+.ag-composer input[type=text],.ag-composer input[type=date],.ag-composer select{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--box);color:var(--ink);font-size:13.5px}
+#ag-quill-wrap .ql-toolbar.ql-snow{position:static;border-radius:6px 6px 0 0;background:var(--box)}
+#ag-quill-wrap .ql-container.ql-snow{border-radius:0 0 6px 6px;min-height:170px;font-size:15px}
+#ag-quill-wrap .ql-editor{min-height:170px;line-height:1.6}
+.ag-fxstrip{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:7px 8px;border:1px solid var(--line);border-top:0;background:var(--box);font-size:11px;border-radius:0 0 6px 6px}
+.ag-fxstrip .it{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);border-radius:4px;background:var(--paper);padding:2px 7px;height:26px}
+.ag-fxstrip select{border:0;background:transparent;color:var(--ink);font-size:11.5px}
+.ag-fxstrip input[type=color]{width:18px;height:18px;padding:0;border:1px solid var(--line);background:none;cursor:pointer}
+
+.ag-feed{display:grid;gap:16px}
+.ag-post{border:1px solid var(--line);background:var(--paper);border-radius:10px;box-shadow:0 1px 4px rgba(15,23,42,.06);overflow:hidden;transition:border-color .15s}
+.ag-post.pinned{border-left:4px solid var(--accent)}
+.ag-post-main{padding:16px 20px 14px}
+.ag-post-header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:10px}
+.ag-author-wrap{display:flex;align-items:center;gap:11px;min-width:0}
+.ag-avatar{width:40px;height:40px;border-radius:999px;background:linear-gradient(135deg,var(--accent),#2b5876);color:#fff;font-weight:700;font-size:14px;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;position:relative;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+.ag-avatar-badge{position:absolute;right:-2px;bottom:-2px;width:14px;height:14px;border-radius:999px;background:#f59e0b;color:#fff;font-size:8px;display:flex;align-items:center;justify-content:center;border:2px solid var(--paper)}
+.ag-author-info{min-width:0}
+.ag-author-name{font-weight:600;font-size:14px;color:var(--ink);display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ag-post-meta{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:2px}
+.ag-pin-icon{color:var(--muted);font-size:12px}
+.ag-post.pinned .ag-pin-icon{color:var(--accent)}
+.ag-post-actions{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
+.ag-post-title{font:700 20px/1.3 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:4px 0 12px;color:var(--ink)}
+.ag-post-body.ql-editor{padding:0;height:auto;min-height:0;overflow:visible;font-size:15px;line-height:1.65;color:var(--ink)}
+.ag-post-body.ql-editor p{margin:0 0 .65em}
+.ag-post-body.ql-editor p:last-child{margin-bottom:0}
+.ag-post-body.ql-editor img{max-width:min(360px,100%);max-height:420px;width:auto;height:auto;border-radius:8px;border:1px solid var(--line);padding:0;background:var(--box);margin:10px 0;display:block;cursor:zoom-in;box-shadow:0 2px 8px rgba(0,0,0,.08)}
+.ag-post-body.ql-editor iframe{width:100%;max-width:560px;aspect-ratio:16/9;border:0;border-radius:8px;margin:8px 0}
+.ag-post-body.clamped{max-height:360px;overflow:hidden;position:relative}
+.ag-post-body.clamped::after{content:"";position:absolute;left:0;right:0;bottom:0;height:44px;background:linear-gradient(to bottom,transparent,var(--paper));pointer-events:none}
+.ag-toggle-more{background:none;border:0;padding:4px 0;margin-top:4px;color:var(--link);font-size:13.5px;font-weight:500}
+.ag-toggle-more:hover{text-decoration:underline}
+
+.ag-reactions-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px;padding-top:8px}
+.ag-react-pill{display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);background:var(--box);color:var(--ink);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:600;transition:all .12s}
+.ag-react-pill:hover{border-color:var(--accent);background:var(--soft)}
+.ag-react-pill.active{border-color:#f59e0b;background:#fffbeb;color:#92400e}
+:root[data-theme=dark] .ag-react-pill.active{background:#2d2310;color:#fde68a;border-color:#d97706}
+
+.ag-post-footer{border-top:1px solid var(--line);background:var(--box);padding:10px 20px;display:grid;gap:8px}
+.ag-comments-list{display:grid;gap:6px}
+.ag-comment-item{font-size:12.5px;background:var(--paper);border:1px solid var(--line);border-radius:6px;padding:6px 10px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.ag-reply-row{display:flex;align-items:center;gap:9px}
+.ag-reply-avatar{width:28px;height:28px;border-radius:999px;background:#0f4c5c;color:#fff;font-size:10px;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.ag-reply-input{flex:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:6px;padding:7px 11px;font-size:13px}
+.ag-reply-input:focus{outline:1.5px solid var(--accent)}
+
+/* Lightbox para ampliar imagens dos alinhamentos */
+.ag-lightbox{position:fixed;inset:0;background:rgba(0,0,0,.84);display:flex;align-items:center;justify-content:center;z-index:200;padding:20px;cursor:zoom-out}
+.ag-lightbox img{max-width:95vw;max-height:92vh;border-radius:8px;box-shadow:0 12px 40px rgba(0,0,0,.6);background:#fff}
+
+/* ===== Correções globais de layout, proporção e responsividade ===== */
+html,body{max-width:100vw;overflow-x:hidden}
+header{
+  display:grid;
+  grid-template-columns:auto minmax(240px,1fr) auto;
+  align-items:center;
+  gap:12px 18px;
+  padding:10px 18px;
+}
+.brand{flex-shrink:0}
+.search{
+  width:100%;
+  max-width:680px;
+  min-width:0;
+  margin:0 auto;
+}
+.search form{display:flex;align-items:stretch;width:100%}
+.search button{white-space:nowrap;flex-shrink:0}
+.tools{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:6px 8px;
+  flex-wrap:wrap;
+  max-width:100%;
+}
+.tools .btn,.tools .chip,.tools .grp{white-space:nowrap;flex-shrink:0}
+#badge{max-width:240px;overflow:hidden;text-overflow:ellipsis}
+
+.wrap{
+  display:grid;
+  grid-template-columns:250px minmax(0,1fr) 290px;
+  gap:0;
+  width:100%;
+  max-width:none;
+  margin:0 auto;
+  padding:0 clamp(6px,1vw,18px) 40px;
+  align-items:start;
+}
+@media(min-width:1440px){
+  .wrap{grid-template-columns:265px minmax(0,1fr) 315px}
+}
+@media(max-width:1220px){
+  header{grid-template-columns:auto 1fr}
+  .tools{grid-column:1/-1;justify-content:flex-start}
+  .wrap{grid-template-columns:220px minmax(0,1fr)}
+  .rail{grid-column:1/-1;padding:14px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+  .rail .box{margin:0}
+  main{border-right:1px solid var(--line)}
+}
+@media(max-width:820px){
+  header{grid-template-columns:1fr;padding:10px 12px}
+  .search{max-width:none}
+  .wrap{display:block;padding:0 0 32px}
+  .side{position:static;max-height:none;padding:14px 12px;border-bottom:1px solid var(--line);background:var(--paper)}
+  main{padding:16px 14px 36px;border-width:0}
+  .rail{display:grid;grid-template-columns:1fr;padding:12px}
+}
+
+main{
+  background:var(--paper);
+  border:1px solid var(--line);
+  border-top:0;
+  border-bottom:0;
+  min-height:calc(100vh - 64px);
+  padding:20px clamp(16px,2.5vw,38px) 48px;
+  min-width:0;
+  width:100%;
+}
+
+/* Evitar que elementos largos quebrem ou estiquem o container */
+.hero,.central-panel,.form-start-card,.form-runner,.ag-view,.art.ql-editor{
+  max-width:100%;
+  min-width:0;
+}
+.central-panel,.form-start-card{width:100%}
+.recent{grid-template-columns:repeat(auto-fill,minmax(min(270px,100%),1fr))}
+
+/* Ajustes na aba Alinhamentos Gerais para evitar quebra de botões ou blocos */
+.ag-view{max-width:920px;width:100%;margin:0 auto;display:grid;gap:14px}
+.ag-topbar{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.ag-topbar-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ag-topbar-actions .btn{white-space:nowrap}
+.ag-filter-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px}
+.ag-filter-bar input[type=search]{flex:1 1 200px;min-width:160px}
+.ag-composer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:10px}
+.ag-post-main{padding:14px 18px 12px}
+.ag-post-header{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.ag-post-actions{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ag-post-title{font:700 clamp(17px,1.6vw,21px)/1.3 -apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin:6px 0 10px;word-break:break-word}
+.ag-post-body.ql-editor{word-break:break-word;overflow-wrap:anywhere}
+.ag-post-footer{padding:10px 18px}
+
+/* Tabelas e formulários em telas estreitas */
+.central-table-wrap,.form-table-wrap{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.form-sec{margin:12px 0}
+@media(min-width:640px){.form-sec{margin:16px}}
+.align-box{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start;gap:10px}
+.align-controls{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;max-width:100%}
+.inline-input.dashed,.form-dashed-line{max-width:100%}
+
 </style>
 </head>
 <body>
@@ -341,7 +507,12 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
 
 <div class="wrap">
   <aside class="side" aria-label="Navegação">
-    <button class="nav" onclick="voltarInicio()"><i class="fa-solid fa-house"></i> Página inicial</button>
+    <button class="nav" id="nav-inicio" onclick="voltarInicio()"><i class="fa-solid fa-house"></i> Página inicial</button>
+    <button class="nav" id="nav-alinhamentos-gerais" onclick="abrirAlinhamentosGerais()" style="font-weight:600;margin-top:2px">
+      <i class="fa-solid fa-bullhorn"></i>
+      <span style="flex:1">Alinhamentos Gerais</span>
+      <span class="notif-pill" id="qtd-alinhamentos-sidebar" style="font-size:10.5px;padding:1px 7px">0</span>
+    </button>
 
     <!-- Área exclusiva para usuário comum (quando logado como 'user') -->
     <div id="bloco-notificacao-usuario" class="hidden" style="margin-top:12px">
@@ -368,10 +539,6 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
         <span><i class="fa-solid fa-folder-open"></i> Central de fichas e notas</span>
         <span class="notif-pill" id="qtd-notif-qualidade">0</span>
       </button>
-      <button type="button" id="btn-alinhamentos-gerais" class="notif-btn" style="margin-top:8px" onclick="abrirCentralFichas('alinhamentos')">
-        <span><i class="fa-solid fa-bullhorn"></i> Alinhamentos Gerais</span>
-        <span class="notif-pill" id="qtd-alinhamentos-gerais">0</span>
-      </button>
       <div id="texto-notif-qualidade" class="muted" style="padding:6px 2px">Visualize fichas, notas e contestações.</div>
     </div>
 
@@ -391,6 +558,10 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
 
     <section id="central-fichas" class="hidden">
       <div class="central-panel" id="central-conteudo"></div>
+    </section>
+
+    <section id="secao-alinhamentos-gerais" class="hidden">
+      <div class="ag-view" id="ag-conteudo"></div>
     </section>
 
     <article id="artigo" class="hidden">
@@ -606,6 +777,10 @@ h2.sec{font:400 20px Georgia,serif;border-bottom:1px solid var(--line);padding-b
   </form>
 </div></div>
 
+<div id="ag-lightbox" class="ag-lightbox hidden" onclick="fecharLightboxAg()">
+  <img id="ag-lightbox-img" src="" alt="Imagem ampliada do alinhamento">
+</div>
+
 <div id="modal-vinculos" class="modal hidden"><div style="max-width:560px">
   <h3><i class="fa-solid fa-link"></i> Vincular naturezas</h3>
   <div id="v-ref" class="muted" style="padding:0"></div>
@@ -646,22 +821,79 @@ const SUPERVISORES_AUDITORES=[
 ];
 let ABA_CENTRAL_ATUAL='fichas';
 let ALINHAMENTOS_GERAIS=[];
+let AG_USA_SUPABASE=false;
+let AG_EDITANDO_ID=null;
+let AG_COMPOSER_ABERTO=false;
+let AG_QUILL=null;
+let AG_FILTRO_TEXTO='';
+let AG_FILTRO_DE='';
+let AG_FILTRO_ATE='';
+let AG_EXPANDIDOS=new Set();
+
+function atualizarContadorAlinhamentosUI(){
+  const qtd=String(ALINHAMENTOS_GERAIS.length);
+  const p1=$('qtd-alinhamentos-sidebar');
+  if(p1)p1.textContent=qtd;
+}
+
+function normalizarItemAlinhamentoGeral(raw){
+  if(!raw||typeof raw!=='object')return null;
+  const pubIso=String(raw.published_at||raw.alignment_date||raw.data||raw.created_at||new Date().toISOString());
+  const corpoHtml=raw.conteudo_html||raw.conteudo||(raw.descricao?`<p>${escapeHtml(raw.descricao)}</p>`:'');
+  return {
+    id:raw.id||Date.now()+Math.floor(Math.random()*1000),
+    titulo:String(raw.titulo||'Alinhamento Geral'),
+    conteudo_html:corpoHtml,
+    autor_nome:String(raw.autor_nome||raw.supervisor||raw.autor||'Supervisão / Qualidade'),
+    autor_email:String(raw.autor_email||raw.autor||''),
+    published_at:pubIso,
+    created_at:String(raw.created_at||pubIso),
+    updated_at:String(raw.updated_at||pubIso),
+    fixado:!!raw.fixado,
+    likes:Array.isArray(raw.likes)?raw.likes:[],
+    comentarios:Array.isArray(raw.comentarios)?raw.comentarios.map((c,i)=>({
+      id:c.id||`rep_${Date.now()}_${i}_${Math.random().toString(36).slice(2,6)}`,
+      autor:c.autor||'Usuário',
+      autor_email:c.autor_email||c.autor||'',
+      texto:c.texto||'',
+      data:c.data||new Date().toISOString(),
+      editadoEm:c.editadoEm||''
+    })):[]
+  };
+}
 
 function carregarAlinhamentosGeraisLocal(){
   try{
     const raw=localStorage.getItem('copom_wiki_alinhamentos_gerais_v1');
-    ALINHAMENTOS_GERAIS=raw?JSON.parse(raw):[];
-    if(!Array.isArray(ALINHAMENTOS_GERAIS))ALINHAMENTOS_GERAIS=[];
+    const arr=raw?JSON.parse(raw):[];
+    ALINHAMENTOS_GERAIS=Array.isArray(arr)?arr.map(normalizarItemAlinhamentoGeral).filter(Boolean):[];
   }catch(_){ALINHAMENTOS_GERAIS=[]}
-  const pill=$('qtd-alinhamentos-gerais');
-  if(pill)pill.textContent=String(ALINHAMENTOS_GERAIS.length);
+  atualizarContadorAlinhamentosUI();
 }
+
 function salvarAlinhamentosGeraisLocal(){
   try{localStorage.setItem('copom_wiki_alinhamentos_gerais_v1',JSON.stringify(ALINHAMENTOS_GERAIS));}catch(_){}
-  const pill=$('qtd-alinhamentos-gerais');
-  if(pill)pill.textContent=String(ALINHAMENTOS_GERAIS.length);
+  atualizarContadorAlinhamentosUI();
 }
-carregarAlinhamentosGeraisLocal();
+
+async function carregarAlinhamentosGerais(){
+  carregarAlinhamentosGeraisLocal();
+  try{
+    const{data,error}=await sb.from('ALINHAMENTOS_GERAIS').select('*').order('published_at',{ascending:false});
+    if(!error&&Array.isArray(data)){
+      AG_USA_SUPABASE=true;
+      ALINHAMENTOS_GERAIS=data.map(normalizarItemAlinhamentoGeral).filter(Boolean);
+      salvarAlinhamentosGeraisLocal();
+    }else{
+      AG_USA_SUPABASE=false;
+    }
+  }catch(_){
+    AG_USA_SUPABASE=false;
+  }
+  atualizarContadorAlinhamentosUI();
+  if(!$('secao-alinhamentos-gerais').classList.contains('hidden'))renderizarAlinhamentosGerais();
+}
+carregarAlinhamentosGerais();
 
 function fichaEstaContestadaPendente(fc){
   if(!fc)return false;
@@ -1044,6 +1276,7 @@ async function carregarDados(){
     A=ra.data||[];
     T=rt.error?[]:(rt.data||[]);
     if(user)await carregarFichasPreenchidas();
+    await carregarAlinhamentosGerais();
     $('status').innerHTML='<i class="fa-solid fa-circle" style="color:#16a34a;font-size:8px"></i> Base disponível';
     atualizarSidebar();
     if(!$('central-fichas').classList.contains('hidden'))abrirCentralFichas();
@@ -1223,6 +1456,23 @@ function buscarResultados(raw){
   if(!termos.length&&!temFiltroData)return [];
   const resultados=[];
 
+  ALINHAMENTOS_GERAIS.forEach(ag=>{
+    const regData={alignment_date:String(ag.published_at||'').slice(0,10),created_at:ag.created_at};
+    if(!dentroDoIntervaloData(regData))return;
+    const texto=textoLimpo(ag.conteudo_html);
+    const base=`${ag.titulo} ${ag.autor_nome} ${texto}`;
+    if(!termos.length||termos.every(k=>norm(base).includes(k))){
+      const dtLbl=formatarDataHoraAg(ag.published_at);
+      const snip=termos.length?trechoBusca(texto,termos[0]):texto.slice(0,110);
+      resultados.push({
+        badge:'Alinhamento Geral',
+        title:ag.titulo,
+        snippet:[dtLbl,ag.autor_nome,snip].filter(Boolean).join(' · '),
+        onClick:()=>{abrirAlinhamentosGerais(ag.id);fecharBusca()}
+      });
+    }
+  });
+
   if(!ehUsuarioComum()){
     T.forEach(t=>{
       if(!dentroDoIntervaloData(t))return;
@@ -1308,9 +1558,19 @@ $('busca').addEventListener('keydown',e=>{
 $('form-busca').addEventListener('submit',e=>{e.preventDefault();pesquisar($('busca').value)});
 document.addEventListener('click',e=>{if(!e.target.closest('.search'))fecharBusca()});
 
+function esconderTodasSecoesPrincipais(){
+  $('home').classList.add('hidden');
+  $('central-fichas').classList.add('hidden');
+  $('secao-alinhamentos-gerais').classList.add('hidden');
+  $('artigo').classList.add('hidden');
+  $('rail-art').classList.add('hidden');
+  $('nav-alinhamentos-gerais')?.removeAttribute('aria-current');
+}
+
 function voltarInicio(){
   cancelarEdicao();cur=null;formIniciado=false;fichaAtivaId=null;
-  $('artigo').classList.add('hidden');$('central-fichas').classList.add('hidden');$('rail-art').classList.add('hidden');$('home').classList.remove('hidden');
+  esconderTodasSecoesPrincipais();
+  $('home').classList.remove('hidden');
   $('busca').value='';fecharBusca();atualizarSidebar();window.scrollTo(0,0);
 }
 
@@ -1335,9 +1595,7 @@ function abrirCentralFichas(abaPreferida=null){
   if(!user)return abrirAcesso('login');
   if(abaPreferida)ABA_CENTRAL_ATUAL=abaPreferida;
   cancelarEdicao();cur=null;
-  $('home').classList.add('hidden');
-  $('artigo').classList.add('hidden');
-  $('rail-art').classList.add('hidden');
+  esconderTodasSecoesPrincipais();
   $('central-fichas').classList.remove('hidden');
 
   const painel=$('central-conteudo');
@@ -1410,7 +1668,7 @@ function abrirCentralFichas(abaPreferida=null){
       <button type="button" class="btn ${ABA_CENTRAL_ATUAL==='fichas'?'pri':''}" onclick="abrirCentralFichas('fichas')">
         <i class="fa-solid fa-folder-open"></i> Fichas e Contestações (${FICHAS.length})
       </button>
-      <button type="button" class="btn ${ABA_CENTRAL_ATUAL==='alinhamentos'?'pri':''}" onclick="abrirCentralFichas('alinhamentos')">
+      <button type="button" class="btn" onclick="abrirAlinhamentosGerais()">
         <i class="fa-solid fa-bullhorn"></i> Alinhamentos Gerais (${ALINHAMENTOS_GERAIS.length})
       </button>
       <button type="button" class="btn ${ABA_CENTRAL_ATUAL==='mensal'?'pri':''}" onclick="abrirCentralFichas('mensal')">
@@ -1619,31 +1877,604 @@ function abrirCentralFichas(abaPreferida=null){
   window.scrollTo(0,0);
 }
 
-function adicionarAlinhamentoGeral(){
-  if(!podeGerirFormularios())return alert('Apenas usuários com permissão podem registrar alinhamentos gerais.');
-  const titulo=($('ag-titulo')?.value||'').trim();
-  const descricao=($('ag-descricao')?.value||'').trim();
-  const supSel=$('ag-supervisor')?.value||'';
-  const supervisor=(supSel&&supSel!=='Selecione o Supervisor / Auditor...')?supSel:(user?.email||'Supervisor/Auditor');
-  if(!titulo||!descricao)return alert('Preencha o título e a descrição do alinhamento geral.');
-  ALINHAMENTOS_GERAIS.unshift({
-    id:Date.now(),
-    titulo,
-    descricao,
-    supervisor,
-    autor:user?.email||'qualidade',
-    data:new Date().toISOString()
-  });
-  salvarAlinhamentosGeraisLocal();
-  abrirCentralFichas('alinhamentos');
+function garantirQuillFormatosRegistrados(){
+  if(window.__wikiQuillFormatsOk)return;
+  const P=Quill.import('parchment');
+  const Sz=Quill.import('attributors/style/size');Sz.whitelist=['12px','14px','16px','18px','20px','24px','32px'];Quill.register(Sz,true);
+  Quill.register(new P.ClassAttributor('fxestilo','fx-estilo',{scope:P.Scope.INLINE,whitelist:['arcoiris','brilho','neon','fogo','ouro','sombra','contorno']}),true);
+  Quill.register(new P.ClassAttributor('fxanim','fx-anim',{scope:P.Scope.INLINE,whitelist:['pulsar','tremer','quicar','flutuar','piscar','balancar','onda']}),true);
+  Quill.register(new P.Attributor('fxcolor','data-fxcolor',{scope:P.Scope.INLINE}),true);
+  window.__wikiQuillFormatsOk=true;
 }
 
-function excluirAlinhamentoGeral(idx){
-  if(!podeExcluir())return alert('Apenas Qualidade para cima pode excluir.');
-  if(idx<0||idx>=ALINHAMENTOS_GERAIS.length)return;
-  ALINHAMENTOS_GERAIS.splice(idx,1);
+function iniciaisNome(nome){
+  const limpo=String(nome||'AG').replace(/.*—\s*/,'').trim();
+  const partes=limpo.split(/[\s@._-]+/).filter(Boolean);
+  if(partes.length>=2)return (partes[0][0]+partes[1][0]).toUpperCase();
+  return limpo.slice(0,2).toUpperCase()||'AG';
+}
+
+function formatarDataHoraAg(iso){
+  if(!iso)return '';
+  const s=String(iso);
+  if(/^\d{4}-\d{2}-\d{2}$/.test(s)){
+    const[y,m,d]=s.split('-');
+    return `${d}/${m}/${y}`;
+  }
+  const d=new Date(s);
+  if(isNaN(d))return dataCurta(s);
+  const dia=d.toLocaleDateString('pt-BR');
+  const hh=String(d.getHours()).padStart(2,'0');
+  const mm=String(d.getMinutes()).padStart(2,'0');
+  return `${dia} às ${hh}:${mm}`;
+}
+
+function isoParaInputDateTimeLocal(iso){
+  const d=iso?new Date(iso):new Date();
+  if(isNaN(d))return '';
+  const pad=n=>String(n).padStart(2,'0');
+  return `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+
+function sanitizarHtmlAlinhamento(html){
+  if(!html)return '';
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  doc.querySelectorAll('script,style,object,embed,link,meta,form').forEach(el=>el.remove());
+  doc.querySelectorAll('*').forEach(el=>{
+    [...el.attributes].forEach(attr=>{
+      const n=attr.name.toLowerCase();
+      const v=String(attr.value||'').trim().toLowerCase();
+      if(n.startsWith('on')||(n==='href'||n==='src')&&v.startsWith('javascript:')){
+        el.removeAttribute(attr.name);
+      }
+    });
+  });
+  return doc.body.innerHTML;
+}
+
+function abrirLightboxAg(srcImg){
+  if(!srcImg)return;
+  $('ag-lightbox-img').src=srcImg;
+  $('ag-lightbox').classList.remove('hidden');
+}
+function fecharLightboxAg(){
+  $('ag-lightbox').classList.add('hidden');
+  $('ag-lightbox-img').src='';
+}
+
+function abrirAlinhamentosGerais(focarId=null){
+  cancelarEdicao();cur=null;formIniciado=false;fichaAtivaId=null;
+  esconderTodasSecoesPrincipais();
+  $('secao-alinhamentos-gerais').classList.remove('hidden');
+  $('nav-alinhamentos-gerais')?.setAttribute('aria-current','page');
+  renderizarAlinhamentosGerais();
+  if(focarId){
+    setTimeout(()=>{
+      const el=document.getElementById(`ag-post-${focarId}`);
+      if(el)el.scrollIntoView({behavior:'smooth',block:'center'});
+    },60);
+  }else{
+    window.scrollTo(0,0);
+  }
+}
+
+function iniciarQuillAg(htmlInicial=''){
+  garantirQuillFormatosRegistrados();
+  const editorEl=$('ag-editor');
+  if(!editorEl)return;
+  AG_QUILL=new Quill('#ag-editor',{
+    theme:'snow',
+    placeholder:'Escreva o alinhamento geral aqui... Você pode formatar texto, aplicar marca-texto (cor de fundo), listas, links e colar imagens com Ctrl+V.',
+    modules:{
+      toolbar:{
+        container:[
+          [{header:[1,2,3,false]}],
+          [{size:['12px','14px','16px','18px','20px','24px','32px']}],
+          ['bold','italic','underline','strike'],
+          [{color:[]},{background:[]}],
+          [{align:[]}],
+          [{list:'ordered'},{list:'bullet'}],
+          ['blockquote','link','image','video'],
+          ['clean']
+        ],
+        handlers:{
+          image:()=>$('ag-arquivo-img').click(),
+          video:inserirVideoQuillAg
+        }
+      }
+    }
+  });
+  const tb=AG_QUILL.getModule('toolbar').container;
+  const fxBar=$('ag-fxstrip');
+  if(tb&&fxBar)tb.after(fxBar);
+  AG_QUILL.root.innerHTML=htmlInicial||'';
+
+  AG_QUILL.root.addEventListener('paste',async e=>{
+    const it=e.clipboardData&&e.clipboardData.items;if(!it)return;
+    for(const i of it){
+      if(i.type.indexOf('image')!==-1){
+        e.preventDefault();
+        const f=i.getAsFile();
+        if(f)await enviarImagemQuillAg(f);
+      }
+    }
+  });
+  $('ag-arquivo-img').onchange=async e=>{
+    const f=e.target.files[0];
+    if(f)await enviarImagemQuillAg(f);
+    e.target.value='';
+  };
+}
+
+function agCorDigitando(v){if(!AG_QUILL)return;AG_QUILL.focus();AG_QUILL.format('color',v,'user')}
+function agResetCor(){if(!AG_QUILL)return;AG_QUILL.focus();AG_QUILL.format('color',false,'user')}
+function agFxAplicar(fmt,val){
+  if(!AG_QUILL)return;AG_QUILL.focus();
+  const r=AG_QUILL.getSelection(true);
+  if(!r||!r.length){$('ag-upst').textContent='Selecione um trecho de texto para aplicar o efeito.';return}
+  AG_QUILL.format(fmt,val||false,'user');
+  const c=$('ag-fx-cor').value;
+  if(val&&c&&fmt!=='fxcolor')AG_QUILL.format('fxcolor',c,'user');
+}
+function agLimparFx(){
+  if(!AG_QUILL)return;AG_QUILL.focus();
+  const r=AG_QUILL.getSelection(true);
+  if(r&&r.length){['fxestilo','fxanim','fxcolor'].forEach(f=>AG_QUILL.format(f,false,'user'))}
+  ['ag-fx-estilo','ag-fx-anim','ag-fx-cor'].forEach(i=>{if($(i))$(i).value=''});
+}
+
+function lerArquivoComoDataUrl(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();
+    reader.onload=()=>resolve(reader.result);
+    reader.onerror=reject;
+    reader.readAsDataURL(file);
+  });
+}
+
+async function enviarImagemQuillAg(file){
+  if(!podeGerirFormularios())return alert('Permissão necessária para enviar imagens.');
+  if($('ag-upst'))$('ag-upst').textContent='Enviando imagem...';
+  try{
+    let urlFinal='';
+    try{
+      const ext=file.name?file.name.split('.').pop().toLowerCase():'png';
+      const nome=`alinhamento_${Date.now()}_${Math.random().toString(36).slice(2,8)}.${ext}`;
+      const{error}=await sb.storage.from(BUCKET).upload(nome,file,{contentType:file.type||'image/png',cacheControl:'3600',upsert:false});
+      if(error)throw error;
+      urlFinal=`${SB_URL}/storage/v1/object/public/${BUCKET}/${nome}`;
+    }catch(_storageErr){
+      urlFinal=await lerArquivoComoDataUrl(file);
+    }
+    AG_QUILL.focus();
+    const r=AG_QUILL.getSelection(true)||{index:AG_QUILL.getLength()};
+    AG_QUILL.insertEmbed(r.index,'image',urlFinal,'user');
+    AG_QUILL.setSelection(r.index+1,0,'user');
+    if($('ag-upst'))$('ag-upst').textContent='Imagem inserida no alinhamento!';
+  }catch(err){
+    console.error(err);
+    if($('ag-upst'))$('ag-upst').textContent='Erro ao inserir imagem.';
+    alert('Não foi possível inserir a imagem: '+err.message);
+  }
+}
+
+function inserirVideoQuillAg(){
+  if(!AG_QUILL)return;
+  const url=prompt('Cole o link da imagem/GIF ou do vídeo (YouTube / .mp4):');
+  if(!url)return;
+  AG_QUILL.focus();
+  const r=AG_QUILL.getSelection(true)||{index:AG_QUILL.getLength()};
+  if(/\.(jpe?g|gif|png|webp|svg)(\?.*)?$/i.test(url))AG_QUILL.insertEmbed(r.index,'image',url,'user');
+  else if(/youtube\.com|youtu\.be|\.(mp4|webm|ogg)(\?.*)?$/i.test(url)){
+    let u=url;
+    if(u.includes('watch?v='))u=u.replace('watch?v=','embed/');
+    else if(u.includes('youtu.be/'))u=u.replace('youtu.be/','www.youtube.com/embed/');
+    AG_QUILL.insertEmbed(r.index,'video',u,'user');
+  }else AG_QUILL.insertEmbed(r.index,'image',url,'user');
+  AG_QUILL.setSelection(r.index+1,0,'user');
+}
+
+function abrirNovoAlinhamentoGeral(){
+  if(!user){
+    alert('Faça login na sua conta para criar ou salvar um Alinhamento Geral.');
+    abrirAcesso('login');
+    return;
+  }
+  if(!podeGerirFormularios()){
+    return alert('Seu perfil atual (' + rotuloCargo(role) + ') é somente leitura para novos alinhamentos gerais. Contate Qualidade, Editor ou Gestão.');
+  }
+  AG_EDITANDO_ID=null;
+  AG_COMPOSER_ABERTO=true;
+  renderizarAlinhamentosGerais();
+  setTimeout(()=>{
+    $('ag-composer-box')?.scrollIntoView({behavior:'smooth',block:'start'});
+    $('ag-titulo')?.focus();
+  },50);
+}
+
+function editarAlinhamentoGeral(id){
+  if(!podeGerirFormularios())return alert('Apenas usuários com permissão podem editar alinhamentos gerais.');
+  const item=ALINHAMENTOS_GERAIS.find(x=>String(x.id)===String(id));
+  if(!item)return;
+  AG_EDITANDO_ID=item.id;
+  AG_COMPOSER_ABERTO=true;
+  renderizarAlinhamentosGerais();
+  setTimeout(()=>{
+    $('ag-composer-box')?.scrollIntoView({behavior:'smooth',block:'start'});
+  },40);
+}
+
+function fecharComposerAlinhamentoGeral(){
+  AG_EDITANDO_ID=null;
+  AG_COMPOSER_ABERTO=false;
+  AG_QUILL=null;
+  renderizarAlinhamentosGerais();
+}
+
+async function salvarAlinhamentoGeral(){
+  if(!podeGerirFormularios())return alert('Apenas usuários com permissão podem publicar ou editar alinhamentos.');
+  const titulo=($('ag-titulo')?.value||'').trim();
+  const autorNome=($('ag-autor-nome')?.value||'').trim()||(user?.email||'Supervisão / Qualidade');
+  const dataAltRaw=($('ag-data-publicacao')?.value||'').trim();
+  const fixado=!!$('ag-fixado')?.checked;
+  const conteudoHtml=AG_QUILL?AG_QUILL.root.innerHTML:'';
+
+  if(!titulo)return alert('Informe o título do alinhamento geral.');
+  if(conteudoVazio(conteudoHtml))return alert('Escreva o conteúdo ou insira uma imagem no alinhamento.');
+
+  const pubIso=dataAltRaw?new Date(dataAltRaw).toISOString():new Date().toISOString();
+  const agoraIso=new Date().toISOString();
+  const existente=AG_EDITANDO_ID!==null
+    ?ALINHAMENTOS_GERAIS.find(x=>String(x.id)===String(AG_EDITANDO_ID))
+    :null;
+
+  const registro={
+    titulo,
+    conteudo_html:conteudoHtml,
+    autor_nome:autorNome,
+    autor_email:existente?.autor_email||(user?.email||'qualidade'),
+    published_at:pubIso,
+    updated_at:agoraIso,
+    fixado,
+    comentarios:existente?.comentarios||[]
+  };
+
+  const btn=$('btn-ag-salvar');
+  if(btn){btn.disabled=true;btn.textContent='Salvando...';}
+
+  try{
+    if(AG_USA_SUPABASE){
+      if(existente){
+        const{error}=await sb.from('ALINHAMENTOS_GERAIS').update(registro).eq('id',existente.id);
+        if(error)throw error;
+      }else{
+        const{error}=await sb.from('ALINHAMENTOS_GERAIS').insert([{...registro,created_at:agoraIso}]);
+        if(error)throw error;
+      }
+      await carregarAlinhamentosGerais();
+    }else{
+      if(existente){
+        Object.assign(existente,registro);
+      }else{
+        ALINHAMENTOS_GERAIS.unshift({
+          id:Date.now(),
+          created_at:agoraIso,
+          ...registro
+        });
+      }
+      salvarAlinhamentosGeraisLocal();
+    }
+    AG_EDITANDO_ID=null;
+    AG_COMPOSER_ABERTO=false;
+    AG_QUILL=null;
+    renderizarAlinhamentosGerais();
+  }catch(err){
+    console.error(err);
+    alert('Erro ao salvar alinhamento: '+err.message);
+  }finally{
+    if(btn){btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-floppy-disk"></i> Salvar Alinhamento';}
+  }
+}
+
+async function excluirAlinhamentoGeral(id){
+  if(!podeExcluir())return alert('Apenas Qualidade para cima pode excluir alinhamentos.');
+  const idx=ALINHAMENTOS_GERAIS.findIndex(x=>String(x.id)===String(id));
+  if(idx===-1)return;
+  if(!confirm(`Excluir permanentemente o alinhamento "${ALINHAMENTOS_GERAIS[idx].titulo}"?`))return;
+
+  try{
+    if(AG_USA_SUPABASE){
+      const{error}=await sb.from('ALINHAMENTOS_GERAIS').delete().eq('id',ALINHAMENTOS_GERAIS[idx].id);
+      if(error)throw error;
+      await carregarAlinhamentosGerais();
+    }else{
+      ALINHAMENTOS_GERAIS.splice(idx,1);
+      salvarAlinhamentosGeraisLocal();
+    }
+    if(String(AG_EDITANDO_ID)===String(id)){
+      AG_EDITANDO_ID=null;
+      AG_COMPOSER_ABERTO=false;
+      AG_QUILL=null;
+    }
+    renderizarAlinhamentosGerais();
+  }catch(err){
+    console.error(err);
+    alert('Erro ao excluir alinhamento: '+err.message);
+  }
+}
+
+function podeGerirReply(agItem, comentario){
+  if(!comentario)return false;
+  if(podeGerirFormularios()||podeExcluir())return true;
+  const atualEmail=norm(user?.email||'');
+  const repAutor=norm(comentario.autor_email||comentario.autor||'');
+  const agAutor=norm(agItem?.autor_email||agItem?.autor_nome||'');
+  if(atualEmail && (atualEmail===repAutor || atualEmail===agAutor))return true;
+  if(!user && repAutor==='operador / visitante')return true;
+  return false;
+}
+
+async function salvarComentariosAlinhamento(item, comentarios){
+  item.comentarios=comentarios;
+  if(AG_USA_SUPABASE){
+    await sb.from('ALINHAMENTOS_GERAIS').update({comentarios}).eq('id',item.id);
+  }
   salvarAlinhamentosGeraisLocal();
-  abrirCentralFichas('alinhamentos');
+  renderizarAlinhamentosGerais();
+}
+
+async function enviarComentarioAlinhamento(id){
+  const inp=$(`ag-reply-${id}`);
+  if(!inp)return;
+  const texto=inp.value.trim();
+  if(!texto)return;
+  const item=ALINHAMENTOS_GERAIS.find(x=>String(x.id)===String(id));
+  if(!item)return;
+  const comentarios=Array.isArray(item.comentarios)?[...item.comentarios]:[];
+  const autorAtual=user?.email||'Operador / Visitante';
+  comentarios.push({
+    id:`rep_${Date.now()}_${Math.random().toString(36).slice(2,6)}`,
+    autor:autorAtual,
+    autor_email:user?.email||autorAtual,
+    texto,
+    data:new Date().toISOString()
+  });
+  await salvarComentariosAlinhamento(item, comentarios);
+}
+
+async function editarComentarioAlinhamento(agId, repId){
+  const item=ALINHAMENTOS_GERAIS.find(x=>String(x.id)===String(agId));
+  if(!item)return;
+  const comentarios=Array.isArray(item.comentarios)?[...item.comentarios]:[];
+  const idx=comentarios.findIndex(c=>String(c.id)===String(repId));
+  if(idx===-1)return;
+  const com=comentarios[idx];
+  if(!podeGerirReply(item, com))return alert('Você não tem permissão para editar este reply.');
+  const novoTexto=prompt('Editar reply:', com.texto||'');
+  if(novoTexto===null)return;
+  const limpo=novoTexto.trim();
+  if(!limpo)return alert('O reply não pode ficar vazio.');
+  comentarios[idx]={...com, texto:limpo, editadoEm:new Date().toISOString()};
+  await salvarComentariosAlinhamento(item, comentarios);
+}
+
+async function excluirComentarioAlinhamento(agId, repId){
+  const item=ALINHAMENTOS_GERAIS.find(x=>String(x.id)===String(agId));
+  if(!item)return;
+  const comentarios=Array.isArray(item.comentarios)?[...item.comentarios]:[];
+  const idx=comentarios.findIndex(c=>String(c.id)===String(repId));
+  if(idx===-1)return;
+  const com=comentarios[idx];
+  if(!podeGerirReply(item, com))return alert('Você não tem permissão para excluir este reply.');
+  if(!confirm('Excluir este reply?'))return;
+  comentarios.splice(idx,1);
+  await salvarComentariosAlinhamento(item, comentarios);
+}
+
+function limparFiltrosAg(){
+  AG_FILTRO_TEXTO='';
+  AG_FILTRO_DE='';
+  AG_FILTRO_ATE='';
+  renderizarAlinhamentosGerais();
+}
+
+function alinhamentosGeraisFiltrados(){
+  const termo=norm(AG_FILTRO_TEXTO);
+  const termos=termo?termo.split(/\s+/).filter(Boolean):[];
+  const de=AG_FILTRO_DE.trim();
+  const ate=AG_FILTRO_ATE.trim();
+
+  return ALINHAMENTOS_GERAIS
+    .filter(ag=>{
+      const isoDia=String(ag.published_at||'').slice(0,10);
+      if(de&&isoDia&&isoDia<de)return false;
+      if(ate&&isoDia&&isoDia>ate)return false;
+      if(termos.length){
+        const base=norm(`${ag.titulo} ${ag.autor_nome} ${textoLimpo(ag.conteudo_html)}`);
+        if(!termos.every(k=>base.includes(k)))return false;
+      }
+      return true;
+    })
+    .sort((a,b)=>{
+      if(a.fixado!==b.fixado)return a.fixado?-1:1;
+      return new Date(b.published_at||0).getTime()-new Date(a.published_at||0).getTime();
+    });
+}
+
+function renderizarAlinhamentosGerais(){
+  const cont=$('ag-conteudo');
+  if(!cont)return;
+  const podeCriarEditar=podeGerirFormularios();
+  const podeApagar=podeExcluir();
+  const lista=alinhamentosGeraisFiltrados();
+  const editandoItem=AG_EDITANDO_ID!==null
+    ?ALINHAMENTOS_GERAIS.find(x=>String(x.id)===String(AG_EDITANDO_ID))
+    :null;
+
+  const composerHtml=(podeCriarEditar&&AG_COMPOSER_ABERTO)?`
+    <div class="ag-composer" id="ag-composer-box">
+      <div class="ag-composer-head">
+        <b><i class="fa-solid fa-pen-nib"></i> ${editandoItem?'Editar Alinhamento Geral':'Novo Alinhamento Geral'}</b>
+        <button type="button" class="btn" onclick="fecharComposerAlinhamentoGeral()">✕ Fechar</button>
+      </div>
+
+      <div class="ag-composer-grid">
+        <label class="field" style="grid-column:1/-1">Título do Alinhamento *
+          <input type="text" id="ag-titulo" placeholder="Ex.: Obrigatório realizar as Batidas de Ponto ADP - Alinhamento" value="${escapeHtml(editandoItem?.titulo||'')}">
+        </label>
+        <label class="field">Publicado por / Responsável
+          <input type="text" id="ag-autor-nome" list="ag-autores-sug" placeholder="Ex.: Agueda, Jucilene ou Supervisor" value="${escapeHtml(editandoItem?.autor_nome||(user?.email||''))}">
+          <datalist id="ag-autores-sug">
+            ${SUPERVISORES_AUDITORES.map(s=>`<option value="${escapeHtml(s)}">`).join('')}
+          </datalist>
+        </label>
+        <label class="field">Data e hora de publicação (alternativa)
+          <input type="datetime-local" id="ag-data-publicacao" value="${escapeHtml(isoParaInputDateTimeLocal(editandoItem?.published_at))}">
+        </label>
+        <label class="field" style="justify-content:center">Destaque no topo
+          <span style="display:flex;align-items:center;gap:8px;padding:7px 2px;color:var(--ink);font-size:13px">
+            <input type="checkbox" id="ag-fixado" ${editandoItem?.fixado?'checked':''}> Fixar alinhamento no topo
+          </span>
+        </label>
+      </div>
+
+      <div id="ag-quill-wrap">
+        <div id="ag-editor"></div>
+        <div id="ag-fxstrip" class="ag-fxstrip" role="group" aria-label="Cor e efeitos de texto">
+          <span class="it"><label for="ag-cor-dig">Cor</label><input type="color" id="ag-cor-dig" value="#dc2626" oninput="agCorDigitando(this.value)"><button type="button" class="btn" style="padding:0 5px;border:0;background:none;text-decoration:underline" onclick="agResetCor()">Reset</button></span>
+          <span class="it"><label for="ag-fx-estilo">Efeito</label><select id="ag-fx-estilo" onchange="agFxAplicar('fxestilo',this.value)"><option value="">Nenhum</option><option value="arcoiris">Rainbow</option><option value="brilho">Brilho</option><option value="neon">Neon</option><option value="fogo">Fogo</option><option value="ouro">Ouro</option><option value="sombra">Sombra</option><option value="contorno">Contorno</option></select></span>
+          <span class="it"><label for="ag-fx-anim">Animação</label><select id="ag-fx-anim" onchange="agFxAplicar('fxanim',this.value)"><option value="">Nenhuma</option><option value="pulsar">Pulsar</option><option value="quicar">Quicar</option><option value="flutuar">Flutuar</option><option value="balancar">Balançar</option><option value="tremer">Tremer</option><option value="piscar">Piscar</option><option value="onda">Onda</option></select></span>
+          <span class="it"><label for="ag-fx-cor">Cor FX</label><select id="ag-fx-cor" onchange="agFxAplicar('fxcolor',this.value)"><option value="">Padrão</option><option value="vermelho">Vermelho</option><option value="laranja">Laranja</option><option value="amarelo">Amarelo</option><option value="verde">Verde</option><option value="ciano">Ciano</option><option value="azul">Azul</option><option value="roxo">Roxo</option><option value="rosa">Rosa</option><option value="branco">Branco</option></select></span>
+          <button type="button" class="btn" onclick="agLimparFx()">Limpar FX</button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">
+        <span id="ag-upst" class="muted" style="padding:0">Cole imagens/prints com Ctrl+V ou clique no ícone de imagem na barra do editor.</span>
+        <div style="display:flex;gap:8px">
+          <button type="button" class="btn" onclick="fecharComposerAlinhamentoGeral()">Cancelar</button>
+          <button type="button" class="btn pri" id="btn-ag-salvar" onclick="salvarAlinhamentoGeral()"><i class="fa-solid fa-floppy-disk"></i> ${editandoItem?'Salvar alterações':'Publicar Alinhamento'}</button>
+        </div>
+      </div>
+      <input type="file" id="ag-arquivo-img" accept="image/*" class="hidden">
+    </div>
+  `:'';
+
+  const feedHtml=lista.length?lista.map(ag=>{
+    const comentarios=Array.isArray(ag.comentarios)?ag.comentarios:[];
+    const foiEditado=ag.updated_at&&ag.created_at&&ag.updated_at!==ag.created_at;
+
+    return `
+      <article class="ag-post ${ag.fixado?'pinned':''}" id="ag-post-${escapeHtml(String(ag.id))}">
+        <div class="ag-post-main">
+          <div class="ag-post-header">
+            <div class="ag-author-info">
+              <div class="ag-author-name">
+                <span>${escapeHtml(ag.autor_nome)}</span>
+              </div>
+              <div class="ag-post-meta">
+                <span>${escapeHtml(formatarDataHoraAg(ag.published_at))}</span>
+                ${ag.fixado?`<span class="ag-pin-icon" title="Alinhamento fixado"><i class="fa-solid fa-thumbtack"></i> Fixado</span>`:''}
+                ${foiEditado?`<span>· Editado em ${escapeHtml(formatarDataHoraAg(ag.updated_at))}</span>`:''}
+              </div>
+            </div>
+
+            ${podeCriarEditar?`
+              <div class="ag-post-actions">
+                <button type="button" class="btn" onclick="editarAlinhamentoGeral('${escapeHtml(String(ag.id))}')"><i class="fa-solid fa-pen"></i> Editar</button>
+                ${podeApagar?`<button type="button" class="btn danger" onclick="excluirAlinhamentoGeral('${escapeHtml(String(ag.id))}')"><i class="fa-solid fa-trash"></i></button>`:''}
+              </div>
+            `:''}
+          </div>
+
+          <h2 class="ag-post-title">${escapeHtml(ag.titulo)}</h2>
+
+          <div class="ag-post-body ql-editor" id="ag-body-${escapeHtml(String(ag.id))}">
+            ${sanitizarHtmlAlinhamento(ag.conteudo_html)}
+          </div>
+        </div>
+
+        <div class="ag-post-footer">
+          ${comentarios.length?`
+            <div class="ag-comments-list">
+              ${comentarios.map((c,idx)=>{
+                const cid=c.id||idx;
+                const podeGerirC=podeGerirReply(ag,c);
+                return `
+                  <div class="ag-comment-item">
+                    <div style="min-width:0;word-break:break-word">
+                      <b>${escapeHtml(c.autor||'Usuário')}:</b> ${escapeHtml(c.texto||'')}
+                      ${c.editadoEm?`<span class="muted" style="padding:0 0 0 4px">(editado)</span>`:''}
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+                      <span class="muted" style="padding:0;white-space:nowrap">${escapeHtml(formatarDataHoraAg(c.data))}</span>
+                      ${podeGerirC?`
+                        <button type="button" class="btn" style="padding:2px 7px;font-size:11px" title="Editar reply" onclick="editarComentarioAlinhamento('${escapeHtml(String(ag.id))}','${escapeHtml(String(cid))}')"><i class="fa-solid fa-pen"></i></button>
+                        <button type="button" class="btn danger" style="padding:2px 7px;font-size:11px" title="Excluir reply" onclick="excluirComentarioAlinhamento('${escapeHtml(String(ag.id))}','${escapeHtml(String(cid))}')"><i class="fa-solid fa-trash"></i></button>
+                      `:''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `:''}
+          <div class="ag-reply-row">
+            <input type="text" class="ag-reply-input" id="ag-reply-${escapeHtml(String(ag.id))}" placeholder="Responder na conversa / confirmar ciência..." onkeydown="if(event.key==='Enter'){event.preventDefault();enviarComentarioAlinhamento('${escapeHtml(String(ag.id))}')}">
+            <button type="button" class="btn" onclick="enviarComentarioAlinhamento('${escapeHtml(String(ag.id))}')"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </article>
+    `;
+  }).join(''):`
+    <div class="ag-post" style="padding:24px;text-align:center">
+      <p class="muted" style="font-size:14px">Nenhum alinhamento geral encontrado para os filtros informados.</p>
+    </div>
+  `;
+
+  cont.innerHTML=`
+    <div class="ag-topbar">
+      <div>
+        <span class="res-badge">Mural Unificado • Visível para todos os usuários</span>
+        <h1><i class="fa-solid fa-bullhorn"></i> Alinhamentos Gerais (${lista.length})</h1>
+      </div>
+      <div class="ag-topbar-actions">
+        <button type="button" class="btn pri" id="btn-novo-ag-topo" onclick="abrirNovoAlinhamentoGeral()">
+          <i class="fa-solid fa-plus"></i> Novo Alinhamento Geral
+        </button>
+        ${AG_COMPOSER_ABERTO?`<button type="button" class="btn ok" onclick="salvarAlinhamentoGeral()"><i class="fa-solid fa-floppy-disk"></i> ${editandoItem?'Salvar alterações':'Publicar Alinhamento'}</button>`:''}
+        <button type="button" class="btn" onclick="voltarInicio()"><i class="fa-solid fa-house"></i> Início</button>
+      </div>
+    </div>
+
+    <div class="ag-filter-bar" role="search" aria-label="Filtrar alinhamentos gerais">
+      <input type="search" id="ag-filtro-texto" placeholder="Filtrar por palavra-chave, título, responsável ou texto..." value="${escapeHtml(AG_FILTRO_TEXTO)}">
+      <label for="ag-filtro-de">De: <input type="date" id="ag-filtro-de" value="${escapeHtml(AG_FILTRO_DE)}"></label>
+      <label for="ag-filtro-ate">Até: <input type="date" id="ag-filtro-ate" value="${escapeHtml(AG_FILTRO_ATE)}"></label>
+      <button type="button" class="btn" onclick="limparFiltrosAg()">Limpar filtros</button>
+    </div>
+
+    ${composerHtml}
+
+    <div class="ag-feed">${feedHtml}</div>
+  `;
+
+  $('ag-filtro-texto')?.addEventListener('input',e=>{
+    AG_FILTRO_TEXTO=e.target.value;
+    const pos=e.target.selectionStart;
+    renderizarAlinhamentosGerais();
+    const novoInp=$('ag-filtro-texto');
+    if(novoInp){novoInp.focus();novoInp.setSelectionRange(pos,pos);}
+  });
+  $('ag-filtro-de')?.addEventListener('change',e=>{AG_FILTRO_DE=e.target.value;renderizarAlinhamentosGerais();});
+  $('ag-filtro-ate')?.addEventListener('change',e=>{AG_FILTRO_ATE=e.target.value;renderizarAlinhamentosGerais();});
+
+  cont.querySelectorAll('.ag-post-body img').forEach(img=>{
+    img.onclick=()=>abrirLightboxAg(img.src);
+  });
+
+  if(podeCriarEditar&&AG_COMPOSER_ABERTO){
+    iniciarQuillAg(editandoItem?.conteudo_html||'');
+  }
 }
 
 async function atenderContestacaoRapida(fichaId){
@@ -2643,13 +3474,13 @@ function montarFormularioInterativo(tituloStr,cfg,htmlExtra){
   agBox.innerHTML=`
     <div class="alinhamentos-gerais-head">
       <div><i class="fa-solid fa-bullhorn"></i> <b>Alinhamentos Gerais da Operação / Qualidade</b></div>
-      <button type="button" class="btn" onclick="abrirCentralFichas('alinhamentos')"><i class="fa-solid fa-up-right-from-square"></i> Gerenciar na aba Alinhamentos Gerais</button>
+      <button type="button" class="btn" onclick="abrirAlinhamentosGerais()"><i class="fa-solid fa-up-right-from-square"></i> Abrir mural de Alinhamentos Gerais</button>
     </div>
     ${ALINHAMENTOS_GERAIS.length?`
       <ul style="margin:0;padding-left:18px;display:grid;gap:4px;font-size:12.5px">
-        ${ALINHAMENTOS_GERAIS.slice(0,5).map(ag=>`<li><b>${escapeHtml(ag.titulo)}</b> (${escapeHtml(ag.supervisor||'Equipe')}): ${escapeHtml(ag.descricao)}</li>`).join('')}
+        ${ALINHAMENTOS_GERAIS.slice(0,5).map(ag=>`<li><b>${escapeHtml(ag.titulo)}</b> (${escapeHtml(ag.autor_nome||'Equipe')} · ${escapeHtml(dataCurta(ag.published_at))}): ${escapeHtml(textoLimpo(ag.conteudo_html).slice(0,140))}</li>`).join('')}
       </ul>
-    `:'<div class="muted" style="padding:0">Nenhum alinhamento geral registrado ainda. Clique no botão ao lado para adicionar.</div>'}
+    `:'<div class="muted" style="padding:0">Nenhum alinhamento geral registrado ainda. Clique no botão ao lado para visualizar ou publicar.</div>'}
   `;
   sheet.append(agBox);
 
@@ -2960,7 +3791,7 @@ function selecionarNatureza(id,limpar=true){
   if(!(cur?.kind==='natureza'&&cur.id===n.id)){formIniciado=false;fichaAtivaId=null}
   cur={kind:'natureza',id:n.id};cancelarEdicao();
   if(limpar){$('busca').value='';fecharBusca()}
-  $('home').classList.add('hidden');$('central-fichas').classList.add('hidden');$('artigo').classList.remove('hidden');$('rail-art').classList.remove('hidden');
+  esconderTodasSecoesPrincipais();$('artigo').classList.remove('hidden');$('rail-art').classList.remove('hidden');
   const art=artigoDe(n);
   $('aba-tipo').textContent=art?.eh_formulario?'Formulário da natureza':'Artigo da natureza';
   $('titulo').textContent=n.natureza;
@@ -3005,7 +3836,7 @@ function selecionarTopico(id,limpar=true){
   if(!(cur?.kind==='topico'&&cur.id===t.id)){formIniciado=false;fichaAtivaId=null}
   cur={kind:'topico',id:t.id};cancelarEdicao();
   if(limpar){$('busca').value='';fecharBusca()}
-  $('home').classList.add('hidden');$('central-fichas').classList.add('hidden');$('artigo').classList.remove('hidden');$('rail-art').classList.remove('hidden');
+  esconderTodasSecoesPrincipais();$('artigo').classList.remove('hidden');$('rail-art').classList.remove('hidden');
   $('aba-tipo').textContent=t.eh_formulario?'Formulário COPOM':'Tópico COPOM';
   $('titulo').textContent=t.titulo;
   const autorInfo=t.editado_por||t.autor_email;
@@ -3073,11 +3904,7 @@ $('form-topico').addEventListener('submit',async e=>{
 
 function iniciarQuill(){
   if(quill)return;
-  const P=Quill.import('parchment');
-  const Sz=Quill.import('attributors/style/size');Sz.whitelist=['12px','14px','16px','18px','20px','24px','32px'];Quill.register(Sz,true);
-  Quill.register(new P.ClassAttributor('fxestilo','fx-estilo',{scope:P.Scope.INLINE,whitelist:['arcoiris','brilho','neon','fogo','ouro','sombra','contorno']}),true);
-  Quill.register(new P.ClassAttributor('fxanim','fx-anim',{scope:P.Scope.INLINE,whitelist:['pulsar','tremer','quicar','flutuar','piscar','balancar','onda']}),true);
-  Quill.register(new P.Attributor('fxcolor','data-fxcolor',{scope:P.Scope.INLINE}),true);
+  garantirQuillFormatosRegistrados();
   quill=new Quill('#editor',{theme:'snow',modules:{toolbar:{
     container:[[{header:[1,2,3,false]}],[{size:['12px','14px','16px','18px','20px','24px','32px']}],['bold','italic','underline','strike'],[{color:[]},{background:[]}],[{align:[]}],[{list:'ordered'},{list:'bullet'}],['blockquote','link','image','video'],['clean']],
     handlers:{image:()=>$('arquivo').click(),video:inserirPorLink}
