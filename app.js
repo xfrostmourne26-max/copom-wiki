@@ -1295,8 +1295,8 @@ function montarMonitoriaQA(tituloStr, cfg) {
       <label class="qa-meta-field">E-mail do Operador Avaliado *
         <input type="email" id="fc-dest-email" placeholder="operador@copom.pr.gov.br" value="${escapeHtml(respostasRascunho._destinatarioEmail || '')}" ${isQual ? '' : 'disabled'}>
       </label>
-      <label class="qa-meta-field">Protocolo CAD / Ocorrência
-        <input type="text" id="qa-meta-protocolo" placeholder="Ex.: 2026-0014892" value="${escapeHtml(meta.protocolo || '')}" ${isQual ? '' : 'disabled'}>
+      <label class="qa-meta-field">Matricula
+        <input type="text" id="qa-meta-protocolo" placeholder="Ex.:40306" value="${escapeHtml(meta.protocolo || '')}" ${isQual ? '' : 'disabled'}>
       </label>
       <label class="qa-meta-field">Data da Chamada
         <input type="date" id="qa-meta-data" value="${escapeHtml(meta.dataChamada || hojeISO())}" ${isQual ? '' : 'disabled'}>
